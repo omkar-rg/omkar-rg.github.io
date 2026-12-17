@@ -35,7 +35,7 @@
     "Full-Stack Developer"
   ],
   "description": "Computer Science Teacher and Full-Stack Developer (MERN) specializing in project-based learning, production-grade web applications, and AI-augmented engineering.",
-  "url": "https://YOUR_GITHUB.github.io/",
+  "url": "https://omkar-rg.github.io/",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Vijayapura",
@@ -465,7 +465,7 @@ body.loaded .hero-draw .node{opacity:1}
   .proj-grid.is-list .pcard-side{border-left:none;border-top:2.5px dashed var(--ink)}
 }
 
-/* ---------- resources accordion ---------- */
+/* ---------- class resources ---------- */
 .res{background:var(--ink);color:var(--paper)}
 .res .sec-tag{color:var(--yellow)}
 .res .sec-note{color:#B9B4A6}
@@ -502,6 +502,36 @@ body.loaded .hero-draw .node{opacity:1}
 .res-btn.r-o:hover{background:var(--paper);color:var(--ink)}
 .res-more{margin-top:12px;font-family:var(--font-grotesk);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8F8B7E;display:flex;align-items:center;gap:8px}
 .res-more i{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--yellow)}
+.resource-modal[hidden]{display:none}
+.resource-modal{position:fixed;inset:0;z-index:2200;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.76)}
+.resource-dialog{position:relative;width:min(760px,100%);max-height:min(84vh,780px);overflow:auto;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:10px 12px 0 var(--yellow);padding:clamp(20px,4vw,34px)}
+.resource-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;border-bottom:2px dashed var(--ink);padding-bottom:18px}
+.resource-kicker{font-family:var(--font-grotesk);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+.resource-title{font-family:var(--font-display);font-size:clamp(26px,5vw,42px);line-height:1;text-transform:uppercase;margin-top:7px}
+.resource-close{width:38px;height:38px;flex:none;border:2px solid var(--ink);border-radius:50%;font-size:25px;line-height:1;background:var(--yellow);color:var(--ink)}
+.resource-close:hover{background:var(--red);color:var(--white)}
+.resource-back{font-family:var(--font-grotesk);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;margin-top:18px}
+.grade-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.grade-option{min-height:68px;border:2.5px solid var(--ink);background:var(--yellow);font-family:var(--font-grotesk);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:transform .3s var(--spring),background .2s}
+.grade-option:nth-child(2){background:var(--blue);color:var(--white)}
+.grade-option:nth-child(3){background:var(--red);color:var(--white)}
+.grade-option:hover{transform:translateY(-3px);background:var(--paper);color:var(--ink)}
+.resource-tabs{display:flex;gap:8px;overflow-x:auto;margin:22px 0 16px;padding-bottom:5px}
+.resource-tab{flex:none;border:2px solid var(--ink);border-radius:999px;padding:9px 15px;background:transparent;font-family:var(--font-grotesk);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.resource-tab[aria-selected="true"]{background:var(--ink);color:var(--yellow)}
+.resource-window{overflow:hidden}
+.resource-track{display:flex;width:300%;transition:transform .45s var(--ease-out)}
+.resource-slide{width:33.333333%;flex:none;min-width:0}
+.resource-file-list{display:grid;gap:10px}
+.resource-file{display:flex;align-items:center;justify-content:space-between;gap:16px;border:2px solid var(--ink);background:var(--white);padding:12px 14px}
+.resource-file-name{font-family:var(--font-grotesk);font-size:14px;font-weight:700}
+.resource-action{flex:none;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);padding:8px 11px;font-family:var(--font-grotesk);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.resource-action:hover{background:var(--ink);color:var(--paper)}
+.resource-empty{font-size:13px;color:var(--ink-soft);border:2px dashed var(--ink);padding:16px}
+.download-confetti{position:fixed;inset:0;z-index:2400;overflow:hidden;pointer-events:none}
+.download-confetti i{position:absolute;top:-12px;width:8px;height:13px;background:var(--piece-color);animation:confetti-fall 1.15s ease-out forwards}
+@keyframes confetti-fall{to{transform:translate3d(var(--drift),105vh,0) rotate(720deg);opacity:0}}
+@media(max-width:520px){.grade-picker{grid-template-columns:1fr}.grade-option{min-height:54px}.resource-file{align-items:flex-start;flex-direction:column}.resource-action{width:100%}}
 
 /* ---------- contact ---------- */
 .contact .wrap{padding-bottom:clamp(40px,6vw,72px)}
@@ -1216,25 +1246,12 @@ body{overflow-x:clip}
     <div class="acc-list" data-reveal>
 
       <div class="acc">
-        <button class="acc-btn" aria-expanded="false" aria-controls="acc-p1" id="acc-b1">
+        <button class="acc-btn" aria-haspopup="dialog" aria-controls="resource-modal" id="acc-b1">
           <span class="a-shape" style="background:var(--red)"><i><svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="2" fill="var(--white)"/></svg></i></span>
           <span class="a-title">Notes &amp; Slides</span>
-          <span class="a-count">4 links</span>
+          <span class="a-count">Grades 6–8</span>
           <span class="a-x" aria-hidden="true"></span>
         </button>
-        <div class="acc-panel" id="acc-p1" role="region" aria-labelledby="acc-b1">
-          <div class="acc-inner">
-            <p class="acc-hint">Chapter-wise theory, slide decks and handbooks used in class. <!-- EDIT RESOURCES: replace each href="#" with your real link (Drive, Notion, GitHub...) --></p>
-            <div class="res-scroll">
-              <!-- EDIT: href -->
-              <a class="res-btn r-y" href="#" target="_blank" rel="noopener"><svg class="rb-ic" viewBox="0 0 18 18" fill="none"><path d="M3 2 h9 l3 3 v11 H3 Z M6 8 h6 M6 11 h6" stroke="currentColor" stroke-width="1.8"/></svg>CS Theory Notes</a>
-              <a class="res-btn r-b" href="#" target="_blank" rel="noopener"><svg class="rb-ic" viewBox="0 0 18 18" fill="none"><rect x="1" y="3" width="16" height="10" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M6 16 h6" stroke="currentColor" stroke-width="1.8"/></svg>Full Stack Slides</a>
-              <a class="res-btn r-r" href="#" target="_blank" rel="noopener"><svg class="rb-ic" viewBox="0 0 18 18" fill="none"><path d="M9 1 L11 6 L16 6 L12 9.5 L14 15 L9 11.8 L4 15 L6 9.5 L2 6 L7 6 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Java Handbook</a>
-              <a class="res-btn r-o" href="#" target="_blank" rel="noopener"><svg class="rb-ic" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 4.5 V9 L12 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>AI / ML Starter Deck</a>
-            </div>
-            <div class="res-more"><i></i>Swipe sideways — more links load each week</div>
-          </div>
-        </div>
       </div>
 
       <div class="acc">
@@ -1319,6 +1336,35 @@ body{overflow-x:clip}
         </div>
       </div>
 
+    </div>
+    <div class="resource-modal" id="resource-modal" hidden>
+      <div class="resource-dialog" role="dialog" aria-modal="true" aria-labelledby="resource-title" tabindex="-1">
+        <div class="resource-head">
+          <div>
+            <span class="resource-kicker" id="resource-kicker">Class resources</span>
+            <h3 class="resource-title" id="resource-title">Choose a grade</h3>
+          </div>
+          <button class="resource-close" type="button" aria-label="Close resources">&times;</button>
+        </div>
+        <div class="resource-grade-view">
+          <div class="grade-picker" aria-label="Choose a grade">
+            <button class="grade-option" type="button" data-grade="6">Grade-6</button>
+            <button class="grade-option" type="button" data-grade="7">Grade-7</button>
+            <button class="grade-option" type="button" data-grade="8">Grade-8</button>
+          </div>
+        </div>
+        <div class="resource-content" hidden>
+          <button class="resource-back" type="button">← Choose another grade</button>
+          <div class="resource-tabs" role="tablist" aria-label="Resource type">
+            <button class="resource-tab" type="button" role="tab" data-section="notes" aria-selected="true">Notes</button>
+            <button class="resource-tab" type="button" role="tab" data-section="presentation" aria-selected="false">Presentation</button>
+            <button class="resource-tab" type="button" role="tab" data-section="worksheets" aria-selected="false">Worksheets</button>
+          </div>
+          <div class="resource-window">
+            <div class="resource-track"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1695,22 +1741,145 @@ function flipMorph(makeList){
 bGrid.addEventListener("click", ()=>flipMorph(false));
 bList.addEventListener("click", ()=>flipMorph(true));
 
-/* ---------- accordion (reveal only when required) ---------- */
-document.querySelectorAll(".acc-btn").forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    const acc = btn.closest(".acc");
+/* ---------- class resources modal ---------- */
+const resourceSections = [
+  {key:"notes", label:"Notes"},
+  {key:"presentation", label:"Presentation"},
+  {key:"worksheets", label:"Worksheets"}
+];
+// Add resources by grade. Set action to "download" or "view" for each file.
+
+// adding resources --example (Add resources)
+// "6": {
+//   notes: [
+//     { name: "CS Theory Notes", href: "./resources/g6/G6-python-intro-c6.html", action: "view" }
+//   ],
+//   presentation: [
+//     { name: "Chapter 1 Slides", href: "./resources/g6/chapter-1-slides.pdf", action: "download" }
+//   ],
+//   worksheets: [
+//     { name: "Chapter 1 Worksheet", href: "./resources/g6/chapter-1-worksheet.pdf", action: "view" }
+//   ]
+// }
+
+const resourceCatalog = {
+  "acc-b1": {
+    "6": {presentation:[{name:"C6 - Python Introduction", href:"./resources/g6/G6-python-intro-c6.html", action:"view"}]},
+    "8": {notes:[
+      {name:"C5-Iterative Statements", href:"./resources/g8/G8-chapter-c5.html", action:"view"},
+      {name:"C6-Html Links", href:"./resources/g8/G8-html-c6.html", action:"view"}
+    ]}
+  }
+};
+const resourceModal = document.getElementById("resource-modal");
+const resourceDialog = resourceModal.querySelector(".resource-dialog");
+const resourceTitle = document.getElementById("resource-title");
+const resourceKicker = document.getElementById("resource-kicker");
+const gradeView = resourceModal.querySelector(".resource-grade-view");
+const resourceContent = resourceModal.querySelector(".resource-content");
+const resourceTrack = resourceModal.querySelector(".resource-track");
+const resourceTabs = [...resourceModal.querySelectorAll(".resource-tab")];
+resourceTabs.forEach((tab,index)=>{ tab.textContent = resourceSections[index].label; });
+let activeResourceButton = null;
+let previousFocus = null;
+let previousOverflow = "";
+let selectedGrade = "";
+
+function setResourceSection(sectionKey){
+  const sectionIndex = resourceSections.findIndex(section=>section.key === sectionKey);
+  if(sectionIndex < 0) return;
+  resourceTabs.forEach(tab=>tab.setAttribute("aria-selected", String(tab.dataset.section === sectionKey)));
+  resourceTrack.querySelectorAll(".resource-slide").forEach((slide,index)=>{
+    slide.setAttribute("aria-hidden", String(index !== sectionIndex));
+    slide.inert = index !== sectionIndex;
+  });
+  resourceTrack.style.transform = `translateX(-${sectionIndex * 33.333333}%)`;
+}
+
+function renderResourceSlides(){
+  const gradeResources = (resourceCatalog[activeResourceButton.id] || {})[selectedGrade] || {};
+  resourceTrack.textContent = "";
+  resourceSections.forEach(section=>{
+    const slide = document.createElement("section");
+    slide.className = "resource-slide";
+    slide.id = "resource-slide-" + section.key;
+    slide.setAttribute("role", "tabpanel");
+    slide.setAttribute("aria-label", section.label);
+    slide.tabIndex = 0;
+    const files = gradeResources[section.key] || [];
+    if(files.length){
+      const list = document.createElement("div");
+      list.className = "resource-file-list";
+      files.forEach(file=>{
+        const row = document.createElement("div");
+        row.className = "resource-file";
+        const name = document.createElement("span");
+        name.className = "resource-file-name";
+        name.textContent = file.name;
+        const action = file.action === "download" ? "download" : "view";
+        const resourceLink = document.createElement("a");
+        resourceLink.className = "resource-action";
+        resourceLink.dataset.action = action;
+        resourceLink.href = file.href;
+        if(action === "download"){
+          resourceLink.setAttribute("download", "");
+          resourceLink.textContent = "Download";
+        } else {
+          resourceLink.target = "_blank";
+          resourceLink.rel = "noopener";
+          resourceLink.textContent = "View";
+        }
+        row.append(name, resourceLink);
+        list.appendChild(row);
+      });
+      slide.appendChild(list);
+    } else {
+      const empty = document.createElement("p");
+      empty.className = "resource-empty";
+      empty.textContent = "Resources for this section are coming soon.";
+      slide.appendChild(empty);
+    }
+    resourceTrack.appendChild(slide);
+  });
+  resourceTabs.forEach(tab=>tab.setAttribute("aria-controls", "resource-slide-" + tab.dataset.section));
+  setResourceSection("notes");
+}
+
+function openResourceModal(button){
+  activeResourceButton = button;
+  previousFocus = button;
+  previousOverflow = document.body.style.overflow;
+  resourceKicker.textContent = button.querySelector(".a-title").textContent;
+  resourceTitle.textContent = "Choose a grade";
+  gradeView.hidden = false;
+  resourceContent.hidden = true;
+  resourceModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  resourceModal.querySelector(".grade-option").focus();
+}
+
+function closeResourceModal(){
+  resourceModal.hidden = true;
+  document.body.style.overflow = previousOverflow;
+  if(previousFocus) previousFocus.focus();
+}
+
+document.getElementById("acc-b1").addEventListener("click", event=>openResourceModal(event.currentTarget));
+document.querySelectorAll(".acc-btn:not(#acc-b1)").forEach(button=>{
+  button.addEventListener("click", ()=>{
+    const acc = button.closest(".acc");
     const panel = acc.querySelector(".acc-panel");
     const isOpen = acc.classList.contains("open");
     if(isOpen){
       panel.style.height = panel.scrollHeight + "px";
-      panel.offsetHeight; // reflow
+      panel.offsetHeight;
       panel.style.height = "0px";
       acc.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-expanded", "false");
     } else {
       acc.classList.add("open");
       panel.style.height = panel.scrollHeight + "px";
-      btn.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-expanded", "true");
       panel.addEventListener("transitionend", function te(e){
         if(e.propertyName === "height" && acc.classList.contains("open")) panel.style.height = "auto";
         panel.removeEventListener("transitionend", te);
@@ -1718,15 +1887,92 @@ document.querySelectorAll(".acc-btn").forEach(btn=>{
     }
   });
 });
-
-/* ---------- placeholder resource buttons ---------- */
-document.querySelectorAll(".res-btn").forEach(b=>{
-  if(b.getAttribute("href") === "#"){
-    b.addEventListener("click", e=>{
-      e.preventDefault();
-      showToast("Link drops soon — this button's href is ready to edit ✦");
-    });
+resourceModal.querySelector(".resource-close").addEventListener("click", closeResourceModal);
+resourceModal.querySelector(".resource-back").addEventListener("click", ()=>{
+  resourceTitle.textContent = "Choose a grade";
+  gradeView.hidden = false;
+  resourceContent.hidden = true;
+  resourceModal.querySelector(".grade-option").focus();
+});
+resourceModal.querySelectorAll(".grade-option").forEach(button=>{
+  button.addEventListener("click", ()=>{
+    selectedGrade = button.dataset.grade;
+    resourceTitle.textContent = "Grade-" + selectedGrade;
+    gradeView.hidden = true;
+    resourceContent.hidden = false;
+    renderResourceSlides();
+    resourceTabs[0].focus();
+  });
+});
+resourceTabs.forEach(tab=>tab.addEventListener("click", ()=>setResourceSection(tab.dataset.section)));
+resourceModal.addEventListener("click", event=>{
+  if(event.target === resourceModal) closeResourceModal();
+});
+resourceDialog.addEventListener("keydown", event=>{
+  if(event.key === "Escape"){
+    closeResourceModal();
+    return;
   }
+  if(event.key !== "Tab") return;
+  const focusable = [...resourceDialog.querySelectorAll("button:not([disabled]),a[href], [tabindex]:not([tabindex='-1'])")]
+    .filter(element=>element.getClientRects().length && !element.closest('[aria-hidden="true"]'));
+  if(!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if(event.shiftKey && document.activeElement === first){
+    event.preventDefault();
+    last.focus();
+  } else if(!event.shiftKey && document.activeElement === last){
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+function playDownloadSound(){
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if(!AudioContextClass){
+    console.warn("Download sound is unavailable in this browser.");
+    return;
+  }
+  const context = new AudioContextClass();
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(660, context.currentTime);
+  oscillator.frequency.setValueAtTime(880, context.currentTime + 0.11);
+  gain.gain.setValueAtTime(0.0001, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.12, context.currentTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.3);
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start();
+  oscillator.stop(context.currentTime + 0.31);
+  oscillator.addEventListener("ended", ()=>context.close());
+}
+
+function celebrateDownload(){
+  showToast("Hurray Downloaded. Now open it and actually learn!");
+  if(!REDUCED){
+    const colors = ["var(--yellow)", "var(--red)", "var(--blue)", "var(--paper)"];
+    const confetti = document.createElement("div");
+    confetti.className = "download-confetti";
+    confetti.setAttribute("aria-hidden", "true");
+    for(let i=0;i<24;i++){
+      const piece = document.createElement("i");
+      piece.style.left = Math.random() * 100 + "vw";
+      piece.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+      piece.style.setProperty("--piece-color", colors[i % colors.length]);
+      piece.style.animationDelay = Math.random() * 0.22 + "s";
+      confetti.appendChild(piece);
+    }
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(), 1500);
+  }
+  playDownloadSound();
+}
+resourceModal.addEventListener("click", event=>{
+  const resourceLink = event.target.closest(".resource-action");
+  if(resourceLink && resourceLink.dataset.action === "download") celebrateDownload();
 });
 
 /* ---------- mobile menu ---------- */

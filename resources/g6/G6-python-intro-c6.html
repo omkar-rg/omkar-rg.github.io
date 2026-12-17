@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Introduction to Python — Interactive Presentation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Poppins & JetBrains Mono & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       SWISS EDITORIAL + NEO-BRUTALIST DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-paper: #FAF8F5;
+      --ink: #111111;
+      --yellow: #FFE600;
+      --blue: #2563EB;
+      --red: #FF4D4D;
+      --green: #00E676;
+      --purple: #B388FF;
+      --cyan: #00E5FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden; /* STRICT ZERO OVERFLOW */
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Inter', Helvetica, Arial, sans-serif;
+      background-image: radial-gradient(#11111120 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .font-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Neo-Brutalist Surfaces */
+    .nb-card {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--ink);
+      border-radius: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .nb-card-sm {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 9px;
+    }
+
+    .nb-btn {
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 9px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+
+    .nb-btn:hover:not(:disabled) {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px var(--ink);
+    }
+
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .nb-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Authentic Python IDLE Syntax Colors */
+    .idle-window {
+      background: #FFFFFF;
+      border: 2.5px solid #111111;
+      border-radius: 10px;
+      box-shadow: 4px 4px 0px #111111;
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .idle-titlebar {
+      background: #E5E7EB;
+      border-bottom: 2px solid #111111;
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .idle-menubar {
+      background: #F3F4F6;
+      border-bottom: 1.5px solid #D1D5DB;
+      padding: 2px 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: #111111;
+      display: flex;
+      gap: 8px;
+    }
+    .py-prompt { color: #770000; font-weight: 700; }
+    .py-kw { color: #FF7700; font-weight: 700; }
+    .py-str { color: #00AA00; font-weight: 600; }
+    .py-builtin { color: #900090; font-weight: 600; }
+    .py-out { color: #0000FF; font-weight: 600; }
+    .py-err { color: #DD0000; font-weight: 600; }
+    .py-comment { color: #DD0000; font-style: italic; }
+
+    /* Slide Transitions */
+    .slide-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+      animation: slideFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide-panel.active {
+      display: flex;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Floating Elements & Kinetic Text (Slide 1) */
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px) rotate(5deg); }
+      50% { transform: translateY(8px) rotate(-3deg); }
+    }
+    .float-a { animation: floatA 4s ease-in-out infinite; }
+    .float-b { animation: floatB 4.6s ease-in-out infinite; }
+
+    .kinetic-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(38px) rotate(8deg) scale(0.6);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+    .kinetic-char.revealed {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    .snake-path {
+      stroke-dasharray: 1450;
+      stroke-dashoffset: 1450;
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .snake-path.slither-in {
+      stroke-dashoffset: 0;
+    }
+
+    @keyframes snakeHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .snake-alive { animation: snakeHover 2.4s ease-in-out infinite; }
+
+    /* Robot Step Highlight */
+    .step-row { transition: all 0.22s ease; }
+    .step-row.active-step {
+      background-color: var(--yellow);
+      transform: translateX(5px);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+    .step-row.done-step {
+      background-color: #D1FAE5;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between w-screen h-screen overflow-hidden">
+
+  <!-- ========================================================================
+       TOP HEADER BAR (Non-overlapping Full Screen Button + Slide Counter)
+       ======================================================================== -->
+  <header class="w-full h-12 sm:h-14 px-3 sm:px-6 bg-white border-b-[3px] border-[#111111] flex items-center justify-between shrink-0 z-30">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <span id="slideCounterBadge" class="font-code font-bold text-xs sm:text-sm px-2.5 py-0.5 bg-[#FFE600] border-2 border-[#111111] rounded shadow-[2px_2px_0px_#111111]">
+        01 / 18
+      </span>
+      <span class="font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider px-2 py-0.5 bg-[#2563EB] text-white border-2 border-[#111111] rounded">
+        PYTHON
+      </span>
+      <span id="headerTopicText" class="hidden md:inline-block font-code text-xs font-bold text-[#111111] uppercase">
+        // CHAPTER 01: INTRODUCTION TO PYTHON
+      </span>
+    </div>
+
+    <!-- Non-overlapping Full Screen Toggle -->
+    <button id="fullscreenBtn" onclick="toggleFullScreen()" aria-label="Toggle Full Screen"
+      class="nb-btn bg-[#00E676] hover:bg-[#00cf68] text-[#111111] text-xs sm:text-sm px-3 py-1 flex items-center gap-1.5">
+      <svg id="fsIconExpand" class="w-3.5 h-3.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+      </svg>
+      <svg id="fsIconCompress" class="w-3.5 h-3.5 stroke-[2.5] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4M16 4v4h4M8 20v-4H4M16 20v-4h4" />
+      </svg>
+      <span id="fsBtnText">Full Screen</span>
+    </button>
+  </header>
+
+  <!-- ========================================================================
+       MAIN PRESENTATION STAGE (Strictly fits between Header & Footer)
+       ======================================================================== -->
+  <main class="relative flex-1 w-full overflow-hidden flex items-center justify-center px-3 py-2 sm:px-6 sm:py-2.5">
+
+    <!-- ======================================================================
+         SLIDE 01: KINETIC LAUNCHPAD & SNAKE COIL REVEAL
+         ====================================================================== -->
+    <section id="slide-1" class="slide-panel active flex-col items-center justify-center relative max-w-6xl mx-auto">
+      <!-- Floating Neo-Brutalist Elements -->
+      <div class="absolute top-1 left-2 sm:top-3 sm:left-6 float-a pointer-events-none">
+        <div class="nb-card-sm bg-[#FFE600] px-2.5 py-1 font-code font-bold text-xs sm:text-sm">
+          &gt;&gt;&gt; print("Hello!")
+        </div>
+      </div>
+
+      <div class="absolute top-2 right-2 sm:top-4 sm:right-8 float-b pointer-events-none">
+        <svg class="w-9 h-9 sm:w-12 sm:h-12" viewBox="0 0 64 64">
+          <polygon points="32,4 39,23 59,23 43,35 49,55 32,43 15,55 21,35 5,23 25,23" fill="#FF4D4D" stroke="#111111" stroke-width="3.5"/>
+        </svg>
+      </div>
+
+      <div class="absolute bottom-2 left-3 sm:bottom-4 sm:left-8 float-b pointer-events-none">
+        <div class="nb-card-sm bg-[#B388FF] px-2.5 py-1 font-code font-bold text-xs sm:text-sm">
+          mode = "IDLE"
+        </div>
+      </div>
+
+      <div class="absolute bottom-2 right-3 sm:bottom-4 sm:right-8 float-a pointer-events-none">
+        <div class="flex items-center gap-1.5 bg-white border-2 border-[#111111] px-2.5 py-1 rounded-full shadow-[2px_2px_0px_#111111]">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF4D4D] border border-[#111111]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FFE600] border border-[#111111]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#00E676] border border-[#111111]"></span>
+        </div>
+      </div>
+
+      <!-- Initial Trigger State -->
+      <div id="slide1TriggerBox" class="flex flex-col items-center text-center z-10 gap-3.5">
+        <div class="bg-white border-2 border-[#111111] px-3.5 py-1 rounded-full font-code text-xs sm:text-sm font-bold shadow-[3px_3px_0px_#111111]">
+          INTERACTIVE CHAPTER DECK
+        </div>
+        <button onclick="revealSlide1Title()"
+          class="nb-btn bg-[#FFE600] hover:bg-[#ffd900] text-[#111111] text-lg sm:text-2xl md:text-3xl px-7 py-4 sm:px-10 sm:py-5 flex items-center gap-3">
+          <span>🐍</span>
+          <span>START PYTHON</span>
+        </button>
+      </div>
+
+      <!-- Revealed Kinetic Title + Coiling Snake -->
+      <div id="slide1RevealedBox" class="hidden flex-col items-center justify-center text-center z-10 w-full px-2">
+        <div class="mb-2 inline-flex items-center gap-2 bg-[#2563EB] text-white border-2 border-[#111111] px-3 py-0.5 rounded-full shadow-[3px_3px_0px_#111111] font-code text-xs font-bold">
+          <span>CHAPTER 01</span>
+          <span>•</span>
+          <span>COMPUTER SCIENCE</span>
+        </div>
+
+        <div id="kineticLine1" class="font-display font-black uppercase tracking-tight text-[#111111] leading-none mb-1 sm:mb-2"
+             style="font-size: clamp(1.6rem, 4.8vw, 3.8rem);">
+          INTRODUCTION TO
+        </div>
+
+        <!-- PYTHON with Coiling SVG Snake -->
+        <div class="relative inline-flex items-center justify-center px-6 py-2 sm:px-12 sm:py-4">
+          <svg class="absolute inset-0 w-full h-full overflow-visible pointer-events-none snake-alive" viewBox="0 0 520 180" preserveAspectRatio="none">
+            <path id="snakeBodyOutline" class="snake-path"
+              d="M -25,135 C 30,135 45,25 110,25 C 175,25 165,155 235,155 C 305,155 295,22 365,22 C 435,22 430,145 495,120"
+              fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round" />
+            <path id="snakeBodyFill" class="snake-path"
+              d="M -25,135 C 30,135 45,25 110,25 C 175,25 165,155 235,155 C 305,155 295,22 365,22 C 435,22 430,145 495,120"
+              fill="none" stroke="#00E676" stroke-width="16" stroke-linecap="round" />
+            <path id="snakeBellyStripe" class="snake-path"
+              d="M -25,135 C 30,135 45,25 110,25 C 175,25 165,155 235,155 C 305,155 295,22 365,22 C 435,22 430,145 495,120"
+              fill="none" stroke="#FFE600" stroke-width="5" stroke-dasharray="14 14" stroke-linecap="round" />
+            <g id="snakeHeadGroup" transform="translate(495, 118) rotate(-18)" style="opacity: 0; transition: opacity 0.4s ease 1.1s;">
+              <path d="M 22,0 L 38,-6 M 32,-3 L 40,4" stroke="#FF4D4D" stroke-width="3.5" stroke-linecap="round" />
+              <ellipse cx="10" cy="0" rx="18" ry="13" fill="#00E676" stroke="#111111" stroke-width="3.5" />
+              <circle cx="13" cy="-5" r="4" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
+              <circle cx="14" cy="-5" r="1.8" fill="#111111" />
+              <circle cx="13" cy="5" r="4" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
+              <circle cx="14" cy="5" r="1.8" fill="#111111" />
+            </g>
+          </svg>
+
+          <div id="kineticLine2" class="relative z-10 font-display font-black uppercase tracking-wider text-[#FFE600] drop-shadow-[4px_4px_0px_#111111]"
+               style="font-size: clamp(2.8rem, 9vw, 6.8rem); -webkit-text-stroke: 3px #111111;">
+            PYTHON
+          </div>
+        </div>
+
+        <p class="mt-2 max-w-xl text-xs sm:text-sm font-semibold text-[#111111] bg-white border-2 border-[#111111] px-4 py-2 rounded-xl shadow-[3px_3px_0px_#111111]">
+          Discover how humans give step-by-step instructions to computers using Python!
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 02: WHAT IS PROGRAMMING? (Animated Pseudo-Code Block)
+         ====================================================================== -->
+    <section id="slide-2" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white border-[3px] border-[#111111] rounded-xl p-2.5 sm:p-3.5 shadow-[4px_4px_0px_#111111]">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-[#FFE600] px-2 py-0.5 border border-[#111111] rounded">02 // CORE CONCEPT</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl text-[#111111] mt-0.5">What is a Programming Language?</h2>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold bg-[#FAF8F5] border-2 border-[#111111] rounded-lg px-3 py-1.5 max-w-md">
+          <span class="text-[#2563EB] font-extrabold">Programming</span> is giving a clear, step-by-step set of instructions to a computer so it can perform tasks automatically.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Pseudo-code Block -->
+        <div class="nb-card p-3 sm:p-4 flex flex-col justify-between bg-white">
+          <div>
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5 mb-2">
+              <span class="font-code text-xs font-bold">morning_routine.pseudo</span>
+              <span class="font-code text-[10px] font-bold bg-[#B388FF] px-2 py-0.5 border border-[#111111] rounded">5 INSTRUCTIONS</span>
+            </div>
+            <div id="pseudoList" class="space-y-1.5 font-code text-xs sm:text-sm">
+              <div data-step="0" class="step-row p-1.5 sm:p-2 border-2 border-[#111111] rounded-lg flex justify-between">
+                <span><strong class="text-[#2563EB]">1.</strong> START</span>
+                <span class="text-[11px] text-gray-500">// Power ON</span>
+              </div>
+              <div data-step="1" class="step-row p-1.5 sm:p-2 border-2 border-[#111111] rounded-lg flex justify-between">
+                <span><strong class="text-[#2563EB]">2.</strong> PICK_BRUSH()</span>
+                <span class="text-[11px] text-gray-500">// Step 1</span>
+              </div>
+              <div data-step="2" class="step-row p-1.5 sm:p-2 border-2 border-[#111111] rounded-lg flex justify-between">
+                <span><strong class="text-[#2563EB]">3.</strong> APPLY_PASTE()</span>
+                <span class="text-[11px] text-gray-500">// Step 2</span>
+              </div>
+              <div data-step="3" class="step-row p-1.5 sm:p-2 border-2 border-[#111111] rounded-lg flex justify-between">
+                <span><strong class="text-[#2563EB]">4.</strong> BRUSH_TEETH()</span>
+                <span class="text-[11px] text-gray-500">// Action</span>
+              </div>
+              <div data-step="4" class="step-row p-1.5 sm:p-2 border-2 border-[#111111] rounded-lg flex justify-between">
+                <span><strong class="text-[#2563EB]">5.</strong> DONE</span>
+                <span class="text-[11px] text-gray-500">// Complete</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2 mt-2 pt-2 border-t-2 border-dashed border-[#111111]">
+            <button onclick="runRobotDemo()" class="nb-btn bg-[#00E676] text-[#111111] text-xs sm:text-sm px-4 py-1.5 flex-1">
+              ▶ RUN ROBOT
+            </button>
+            <button onclick="resetRobotDemo()" class="nb-btn bg-[#FAF8F5] text-[#111111] text-xs sm:text-sm px-3 py-1.5">
+              ↺ RESET
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Robot Stage -->
+        <div class="nb-card p-3 sm:p-4 bg-[#2563EB] text-white flex flex-col items-center justify-between">
+          <div class="w-full flex items-center justify-between">
+            <span class="font-code text-xs font-bold bg-[#111111] text-[#FFE600] px-2.5 py-0.5 rounded">COMPUTER EXECUTION</span>
+            <span id="robotStatus" class="font-code text-xs font-bold bg-white text-[#111111] px-2 py-0.5 border-2 border-[#111111] rounded">IDLE</span>
+          </div>
+
+          <div class="my-auto text-center">
+            <div id="robotAvatar" class="text-5xl sm:text-6xl transition-transform duration-200">🤖</div>
+            <div id="robotActionText" class="mt-2 font-code text-xs sm:text-sm font-bold bg-white text-[#111111] px-3 py-1.5 rounded-lg border-2 border-[#111111] shadow-[3px_3px_0px_#111111]">
+              Click "RUN ROBOT" to watch step-by-step execution!
+            </div>
+          </div>
+
+          <div class="w-full bg-[#FFE600] text-[#111111] border-2 border-[#111111] rounded-lg p-2 text-xs font-bold text-center">
+            Computers follow exact instructions in sequence—never skipping a step!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 03: HISTORY OF PYTHON (Real Inventor Photo + Origin Facts)
+         ====================================================================== -->
+    <section id="slide-3" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-4">
+      <div class="flex items-center justify-between bg-[#FFE600] border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111]">
+        <div>
+          <span class="font-code text-xs font-bold uppercase">03 // ORIGIN STORY</span>
+          <h2 class="font-display font-black text-xl sm:text-3xl text-[#111111]">History of Python</h2>
+        </div>
+        <span class="hidden sm:inline-block font-code text-xs font-bold bg-white px-3 py-1 border-2 border-[#111111] rounded-full">
+          RELEASED: FEB 1991
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Left: Real Photo of Guido van Rossum with Fallback -->
+        <div class="md:col-span-5 nb-card bg-white p-3 sm:p-4 flex flex-row md:flex-col items-center justify-center gap-3 text-center">
+          <div class="w-24 h-24 sm:w-36 sm:h-36 md:w-40 md:h-40 shrink-0 rounded-2xl border-[3px] border-[#111111] bg-[#00E676] overflow-hidden shadow-[4px_4px_0px_#111111]">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Guido-portrait-2014-drc.jpg/440px-Guido-portrait-2014-drc.jpg"
+              alt="Guido van Rossum, Creator of Python"
+              class="w-full h-full object-cover object-top"
+              onerror="this.onerror=null; this.src='https://placehold.co/320x320/00E676/111111?text=Guido+van+Rossum';"
+            />
+          </div>
+          <div class="text-left md:text-center">
+            <span class="font-code text-[11px] font-bold bg-[#FFE600] px-2 py-0.5 border border-[#111111] rounded">INVENTOR</span>
+            <h3 class="font-display font-black text-lg sm:text-2xl text-[#111111] mt-1">Guido van Rossum</h3>
+            <p class="text-xs sm:text-sm text-gray-700 font-medium mt-0.5">
+              Dutch computer programmer who created Python to make coding clean, readable, and enjoyable.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: When, Where, and Why "Python"? -->
+        <div class="md:col-span-7 flex flex-col justify-between gap-2.5 sm:gap-3.5">
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+            <div class="nb-card bg-[#2563EB] text-white p-3 sm:p-4">
+              <div class="font-code text-xs font-bold text-[#FFE600]">📅 WHEN?</div>
+              <div class="font-display font-black text-xl sm:text-2xl mt-0.5">1989 – 1991</div>
+              <p class="text-xs sm:text-sm mt-1">Started in December 1989 and officially released in <strong>February 1991</strong>.</p>
+            </div>
+            <div class="nb-card bg-[#FF4D4D] text-white p-3 sm:p-4">
+              <div class="font-code text-xs font-bold text-[#FFE600]">📍 WHERE?</div>
+              <div class="font-display font-black text-xl sm:text-2xl mt-0.5">Netherlands</div>
+              <p class="text-xs sm:text-sm mt-1">Created at <strong>CWI</strong> (Centrum Wiskunde &amp; Informatica) in Amsterdam.</p>
+            </div>
+          </div>
+
+          <div class="nb-card bg-[#B388FF] text-[#111111] p-3.5 sm:p-5 flex-1 flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-[#FFE600] border-2 border-[#111111] px-2 py-0.5 rounded font-code text-xs font-bold">🎭 HOW IT GOT ITS NAME</span>
+            </div>
+            <p class="text-xs sm:text-sm md:text-base font-medium leading-snug">
+              Python was <strong>not</strong> named after the snake! Guido was reading scripts from the BBC comedy show <strong>"Monty Python's Flying Circus"</strong> and chose the short, memorable name <strong>Python</strong>—though the snake emblem became its iconic logo!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 04: 5 KEY FEATURES OF PYTHON
+         ====================================================================== -->
+    <section id="slide-4" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111]">
+        <div>
+          <span class="font-code text-xs font-bold bg-[#00E676] px-2 py-0.5 border border-[#111111] rounded">04 // STRENGTHS</span>
+          <h2 class="font-display font-black text-xl sm:text-3xl text-[#111111]">Features of Python</h2>
+        </div>
+        <span class="font-code text-xs font-bold text-[#2563EB]">Select a card to view code preview</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+        <button onclick="selectFeature(0)" class="feat-card nb-card p-3 text-left flex flex-col justify-between bg-[#FFE600]">
+          <div class="text-2xl">📖</div>
+          <div>
+            <div class="font-code text-[11px] font-bold">01</div>
+            <h3 class="font-display font-extrabold text-sm sm:text-base leading-tight">Easy to Read &amp; Write</h3>
+            <p class="text-[11px] sm:text-xs mt-1 font-medium">Uses clear English-like words and clean indentation.</p>
+          </div>
+        </button>
+
+        <button onclick="selectFeature(1)" class="feat-card nb-card p-3 text-left flex flex-col justify-between bg-white">
+          <div class="text-2xl">🎁</div>
+          <div>
+            <div class="font-code text-[11px] font-bold text-[#2563EB]">02</div>
+            <h3 class="font-display font-extrabold text-sm sm:text-base leading-tight">Free &amp; Open Source</h3>
+            <p class="text-[11px] sm:text-xs mt-1 font-medium text-gray-700">Free to download, use, and share anywhere.</p>
+          </div>
+        </button>
+
+        <button onclick="selectFeature(2)" class="feat-card nb-card p-3 text-left flex flex-col justify-between bg-white">
+          <div class="text-2xl">💻</div>
+          <div>
+            <div class="font-code text-[11px] font-bold text-[#FF4D4D]">03</div>
+            <h3 class="font-display font-extrabold text-sm sm:text-base leading-tight">Cross-Platform</h3>
+            <p class="text-[11px] sm:text-xs mt-1 font-medium text-gray-700">Runs on Windows, macOS, and Linux computers.</p>
+          </div>
+        </button>
+
+        <button onclick="selectFeature(3)" class="feat-card nb-card p-3 text-left flex flex-col justify-between bg-white">
+          <div class="text-2xl">🧰</div>
+          <div>
+            <div class="font-code text-[11px] font-bold text-[#00A854]">04</div>
+            <h3 class="font-display font-extrabold text-sm sm:text-base leading-tight">Huge Standard Library</h3>
+            <p class="text-[11px] sm:text-xs mt-1 font-medium text-gray-700">Packed with ready-made tools for math, graphics &amp; games.</p>
+          </div>
+        </button>
+
+        <button onclick="selectFeature(4)" class="feat-card nb-card p-3 text-left flex flex-col justify-between bg-white col-span-2 sm:col-span-1">
+          <div class="text-2xl">⚡</div>
+          <div>
+            <div class="font-code text-[11px] font-bold text-[#7C3AED]">05</div>
+            <h3 class="font-display font-extrabold text-sm sm:text-base leading-tight">Interpreted Language</h3>
+            <p class="text-[11px] sm:text-xs mt-1 font-medium text-gray-700">Executes code line-by-line, making error detection quick.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="nb-card bg-[#111111] text-white p-3 sm:p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] text-[#FFE600] uppercase font-bold">CODE HIGHLIGHT:</span>
+          <p id="featDetailText" class="text-xs sm:text-sm font-medium mt-0.5">
+            Displaying a message takes just one short, readable line of code!
+          </p>
+        </div>
+        <code id="featCodeBox" class="font-code text-xs sm:text-sm bg-[#222222] text-[#00E676] border border-[#00E676] px-3 py-1.5 rounded-lg shrink-0">
+          print("Welcome to Python!")
+        </code>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 05: APPLICATIONS OF PYTHON (Definition + 5 Domains)
+         ====================================================================== -->
+    <section id="slide-5" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="nb-card bg-[#2563EB] text-white p-3 sm:p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-[#FFE600] text-[#111111] px-2 py-0.5 border border-[#111111] rounded">05 // REAL-WORLD IMPACT</span>
+          <h2 class="font-display font-black text-xl sm:text-3xl mt-0.5">Applications of Python</h2>
+        </div>
+        <div class="bg-white text-[#111111] border-2 border-[#111111] rounded-xl px-3 py-1.5 max-w-lg shadow-[3px_3px_0px_#111111]">
+          <span class="font-code text-[11px] font-bold text-[#2563EB] block">DEFINITION</span>
+          <p class="text-xs sm:text-sm font-semibold">
+            Applications are the real-world websites, games, smart robots, and software tools built with Python.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 flex-1 max-h-[62vh]">
+        <div class="nb-card bg-[#FFE600] p-3 flex flex-col justify-between">
+          <div>
+            <div class="text-2xl">🌐</div>
+            <h3 class="font-display font-black text-sm sm:text-base mt-1.5">Web Development</h3>
+            <p class="text-xs font-medium mt-1">Powers backend servers for massive apps like Instagram, Spotify, and YouTube.</p>
+          </div>
+          <span class="font-code text-[10px] font-bold bg-white border border-[#111111] px-2 py-0.5 rounded mt-2 inline-block">Django / Flask</span>
+        </div>
+
+        <div class="nb-card bg-[#00E676] p-3 flex flex-col justify-between">
+          <div>
+            <div class="text-2xl">🤖</div>
+            <h3 class="font-display font-black text-sm sm:text-base mt-1.5">AI &amp; Robotics</h3>
+            <p class="text-xs font-medium mt-1">Drives smart voice assistants, self-driving vision, and programmable robots.</p>
+          </div>
+          <span class="font-code text-[10px] font-bold bg-white border border-[#111111] px-2 py-0.5 rounded mt-2 inline-block">Smart Machines</span>
+        </div>
+
+        <div class="nb-card bg-[#FF4D4D] text-white p-3 flex flex-col justify-between">
+          <div>
+            <div class="text-2xl">🎮</div>
+            <h3 class="font-display font-black text-sm sm:text-base mt-1.5">Game Development</h3>
+            <p class="text-xs font-medium mt-1">Creates 2D arcade games, animations, and interactive puzzles using Pygame.</p>
+          </div>
+          <span class="font-code text-[10px] font-bold bg-[#111111] text-[#FFE600] px-2 py-0.5 rounded mt-2 inline-block">Pygame &amp; Turtle</span>
+        </div>
+
+        <div class="nb-card bg-[#B388FF] p-3 flex flex-col justify-between">
+          <div>
+            <div class="text-2xl">📊</div>
+            <h3 class="font-display font-black text-sm sm:text-base mt-1.5">Data Science</h3>
+            <p class="text-xs font-medium mt-1">Helps scientists analyze weather forecasts, sports stats, and space telescope photos.</p>
+          </div>
+          <span class="font-code text-[10px] font-bold bg-white border border-[#111111] px-2 py-0.5 rounded mt-2 inline-block">NASA &amp; Research</span>
+        </div>
+
+        <div class="nb-card bg-[#00E5FF] p-3 flex flex-col justify-between col-span-2 lg:col-span-1">
+          <div>
+            <div class="text-2xl">⚙️</div>
+            <h3 class="font-display font-black text-sm sm:text-base mt-1.5">Automation</h3>
+            <p class="text-xs font-medium mt-1">Automates repetitive computer tasks like renaming files or organizing spreadsheets.</p>
+          </div>
+          <span class="font-code text-[10px] font-bold bg-white border border-[#111111] px-2 py-0.5 rounded mt-2 inline-block">Time-Saving Scripts</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 06: DOWNLOADING PYTHON & WHY PROVEN STABLE VERSIONS?
+         ====================================================================== -->
+    <section id="slide-6" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2 sm:gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white border-[3px] border-[#111111] rounded-xl px-4 py-1.5 shadow-[4px_4px_0px_#111111]">
+        <div>
+          <span class="font-code text-[10px] font-bold bg-[#FFE600] px-2 py-0.5 border border-[#111111] rounded">06 // INSTALLATION</span>
+          <h2 class="font-display font-black text-base sm:text-2xl text-[#111111]">Downloading Python &amp; Choosing a Stable Release</h2>
+        </div>
+        <span class="font-code text-xs font-bold bg-[#111111] text-[#00E676] px-2.5 py-0.5 rounded">python.org/downloads</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3.5 flex-1 max-h-[70vh]">
+        <!-- Left 6 Cols: Authentic Python.org & Installer UI Mockup -->
+        <div class="lg:col-span-6 flex flex-col justify-between gap-2">
+          <!-- Mockup 1: Python.org Download Page -->
+          <div class="idle-window">
+            <div class="idle-titlebar bg-[#2B5B84] text-white">
+              <span>🌐 https://www.python.org/downloads/</span>
+              <span class="bg-[#FFD43B] text-[#111111] px-1.5 rounded text-[10px]">Official Site</span>
+            </div>
+            <div class="p-2.5 bg-[#1E415E] text-white font-sans text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-[#FFD43B]">Looking for a specific release?</div>
+                  <div class="text-[11px] text-gray-200">Select a proven stable version (e.g., Python 3.12.7)</div>
+                </div>
+                <span class="bg-[#FFD43B] text-[#111111] font-bold px-2.5 py-1 rounded border border-[#111111] text-[11px] shrink-0">
+                  ⬇ Download Python 3.12
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockup 2: Windows Installer Setup Wizard -->
+          <div class="idle-window flex-1 flex flex-col justify-between">
+            <div class="idle-titlebar">
+              <span>⚙️ Python 3.12.7 (64-bit) Setup</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="p-2.5 bg-white font-sans text-xs flex flex-col justify-between flex-1">
+              <div>
+                <div class="font-bold text-[#2563EB] text-sm">Install Python 3.12.7</div>
+                <div class="mt-1.5 p-2 bg-[#F3F4F6] border border-gray-400 rounded font-semibold text-[#111111]">
+                  → Install Now (includes IDLE, pip and documentation)
+                </div>
+              </div>
+              <div class="mt-2 space-y-1">
+                <div class="flex items-center gap-1.5 text-[11px] text-gray-700">
+                  <span class="inline-block w-3.5 h-3.5 bg-[#2563EB] text-white text-center leading-3 rounded-sm font-bold">✓</span>
+                  <span>Use admin privileges when installing py.exe</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] font-bold bg-[#FFE600] px-2 py-1 border-2 border-[#111111] rounded">
+                  <span class="inline-block w-3.5 h-3.5 bg-[#00E676] text-[#111111] text-center leading-3 border border-[#111111] font-black">✓</span>
+                  <span>Add python.exe to PATH (Must Tick!)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: Why Choose a Proven Older/Stable Release? -->
+        <div class="lg:col-span-6 nb-card bg-[#FFE600] p-3 sm:p-4 flex flex-col justify-between">
+          <div class="bg-white border-2 border-[#111111] rounded-xl p-3 shadow-[3px_3px_0px_#111111]">
+            <span class="font-code text-[11px] font-bold bg-[#00E676] border border-[#111111] px-2 py-0.5 rounded">
+              WHY CHOOSE AN OLDER STABLE RELEASE?
+            </span>
+            <h3 class="font-display font-extrabold text-sm sm:text-base mt-1.5">1. Library Compatibility &amp; Zero Surprises</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1 leading-snug">
+              When a brand-new Python version releases, popular tools like <strong>Pygame</strong> or school lab software need months to update. Choosing a proven release (like <strong>Python 3.11 or 3.12</strong>) guarantees all add-ons work smoothly without errors.
+            </p>
+          </div>
+
+          <div class="bg-[#2563EB] text-white border-2 border-[#111111] rounded-xl p-3 shadow-[3px_3px_0px_#111111] mt-2">
+            <span class="font-code text-[11px] font-bold bg-[#FFE600] text-[#111111] border border-[#111111] px-2 py-0.5 rounded">
+              🍕 EVERYDAY ANALOGY
+            </span>
+            <h3 class="font-display font-extrabold text-sm sm:text-base text-[#FFE600] mt-1.5">
+              Freshly Baked Pizza vs. Waiting 2 Minutes!
+            </h3>
+            <p class="text-xs sm:text-sm mt-1 leading-snug">
+              Biting into a pizza the exact second it leaves a 400°C oven burns the roof of your mouth! Waiting two minutes lets it settle so every slice is safe and delicious. Similarly, an established Python version has already cooled down and fixed all early bugs!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 07: GETTING STARTED WITH PYTHON (INTERACTIVE vs SCRIPT MODE)
+         ====================================================================== -->
+    <section id="slide-7" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="bg-white border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-[#B388FF] px-2 py-0.5 border border-[#111111] rounded">07 // GETTING STARTED</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl md:text-3xl text-[#111111]">Two Ways to Work in Python</h2>
+        </div>
+        <span class="font-code text-xs font-bold text-[#2563EB]">Interactive Mode vs. Script Mode</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Mode 1: Interactive Mode -->
+        <div class="nb-card bg-[#FFE600] p-3 sm:p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-code text-xs font-bold bg-[#111111] text-[#FFE600] px-2.5 py-0.5 rounded">MODE 01</span>
+              <span class="font-code text-xs font-bold">Line-by-Line</span>
+            </div>
+            <h3 class="font-display font-black text-lg sm:text-xl mt-1">Interactive Mode (Shell)</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              Type one command after the <code class="font-code font-bold bg-white px-1 border border-[#111111] rounded">&gt;&gt;&gt;</code> prompt, press <strong>Enter</strong>, and see the result immediately! Best for quick math and testing.
+            </p>
+          </div>
+
+          <!-- Authentic IDLE Shell UI Preview -->
+          <div class="idle-window mt-2.5">
+            <div class="idle-titlebar">
+              <span>🐍 IDLE Shell 3.12.7</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="idle-menubar">
+              <span>File</span><span>Edit</span><span>Shell</span><span>Debug</span><span>Options</span><span>Help</span>
+            </div>
+            <div class="p-2.5 text-xs leading-relaxed bg-white">
+              <div class="text-gray-500 text-[10px]">Python 3.12.7 on win32</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Hello!"</span>)</div>
+              <div class="py-out">Hello!</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>12 + 8</div>
+              <div class="py-out">20</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Script Mode -->
+        <div class="nb-card bg-[#00E676] p-3 sm:p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-code text-xs font-bold bg-[#111111] text-[#00E676] px-2.5 py-0.5 rounded">MODE 02</span>
+              <span class="font-code text-xs font-bold">Saved .py File</span>
+            </div>
+            <h3 class="font-display font-black text-lg sm:text-xl mt-1">Script Mode (Editor)</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              Write many lines of code together, save the file with a <code class="font-code font-bold bg-white px-1 border border-[#111111] rounded">.py</code> extension, and run the entire program anytime!
+            </p>
+          </div>
+
+          <!-- Authentic IDLE Editor UI Preview -->
+          <div class="idle-window mt-2.5">
+            <div class="idle-titlebar">
+              <span>📄 my_program.py - C:/Python/my_program.py</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="idle-menubar">
+              <span>File</span><span>Edit</span><span>Format</span><span class="font-bold underline">Run</span><span>Options</span><span>Help</span>
+            </div>
+            <div class="p-2.5 text-xs leading-relaxed bg-white">
+              <div><span class="py-comment"># Saved multi-line script</span></div>
+              <div>name = <span class="py-str">"Rohan"</span></div>
+              <div><span class="py-builtin">print</span>(<span class="py-str">"Welcome"</span>, name)</div>
+              <div><span class="py-builtin">print</span>(<span class="py-str">"Score:"</span>, 50 * 2)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 08: WHAT IS IDLE & COMPONENTS OF IDLE
+         ====================================================================== -->
+    <section id="slide-8" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2 sm:gap-3">
+      <div class="bg-white border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <span class="font-code text-[10px] font-bold bg-[#FFE600] px-2 py-0.5 border border-[#111111] rounded">08 // PYTHON WORKSPACE</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl text-[#111111]">What is IDLE &amp; Its Components?</h2>
+        </div>
+        <p class="text-xs font-semibold bg-[#FAF8F5] border-2 border-[#111111] px-3 py-1 rounded-lg max-w-md">
+          <strong>IDLE</strong> stands for <strong>Integrated Development and Learning Environment</strong>—Python's built-in editor that comes automatically when you install Python.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 max-h-[68vh]">
+        <!-- Left 7 Cols: Annotated IDLE Window Diagram -->
+        <div class="lg:col-span-7 idle-window flex flex-col justify-between">
+          <div>
+            <!-- 1. Title Bar -->
+            <div class="idle-titlebar bg-[#FFE600]">
+              <span>[1] IDLE Shell 3.12.7 (Title Bar)</span>
+              <span>— □ ✕</span>
+            </div>
+            <!-- 2. Menu Bar -->
+            <div class="idle-menubar bg-[#E0F2FE] font-bold">
+              <span>[2] File</span><span>Edit</span><span>Shell</span><span>Debug</span><span>Options</span><span>Window</span><span>Help</span>
+            </div>
+            <!-- 3. Prompt & Coding Area -->
+            <div class="p-3 text-xs sm:text-sm space-y-1.5 bg-white">
+              <div class="text-gray-500 text-[11px]">Python 3.12.7 (tags/v3.12.7) [MSC v.1938 64 bit] on win32</div>
+              <div class="text-gray-500 text-[11px]">Type "help", "copyright", "credits" or "license()" for more information.</div>
+              <div class="pt-1">
+                <span class="py-prompt bg-[#FFE600] px-1 border border-[#111111] rounded">[3] &gt;&gt;&gt;</span>
+                <span class="py-builtin ml-1">print</span>(<span class="py-str">"IDLE makes coding simple!"</span>)
+              </div>
+              <div class="py-out">[4] IDLE makes coding simple!</div>
+              <div>
+                <span class="py-prompt">&gt;&gt;&gt; </span><span class="animate-pulse font-bold">|</span>
+              </div>
+            </div>
+          </div>
+          <!-- 5. Status Bar -->
+          <div class="bg-[#F3F4F6] border-t-2 border-[#111111] px-3 py-1 flex justify-between text-[11px] font-bold text-gray-700">
+            <span>[5] Status Bar: Ready</span>
+            <span>Ln: 5   Col: 4</span>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Component Legend Cards -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-1.5">
+          <div class="nb-card-sm bg-[#FFE600] p-2 text-xs">
+            <strong>[1] Title Bar:</strong> Displays the window name ("IDLE Shell") and Python version number.
+          </div>
+          <div class="nb-card-sm bg-[#E0F2FE] p-2 text-xs">
+            <strong>[2] Menu Bar:</strong> Contains <em>File</em> (create/open scripts), <em>Edit</em>, <em>Shell</em> (restart), and <em>Help</em>.
+          </div>
+          <div class="nb-card-sm bg-white p-2 text-xs">
+            <strong>[3] Primary Prompt (<code class="font-code text-[#770000]">&gt;&gt;&gt;</code>):</strong> Signals that Python is ready for your next instruction.
+          </div>
+          <div class="nb-card-sm bg-[#00E676] p-2 text-xs">
+            <strong>[4] Output Area:</strong> Displays program results in <span class="text-[#0000FF] font-bold">blue</span> and errors in <span class="text-[#DD0000] font-bold">red</span>.
+          </div>
+          <div class="nb-card-sm bg-[#B388FF] p-2 text-xs">
+            <strong>[5] Status Bar:</strong> Shows the exact Line (<code class="font-code">Ln</code>) and Column (<code class="font-code">Col</code>) position of your cursor.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 09: WORKING IN INTERACTIVE MODE (Live Shell Simulator)
+         ====================================================================== -->
+    <section id="slide-9" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="bg-[#FFE600] border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-white px-2 py-0.5 border border-[#111111] rounded">09 // HANDS-ON SHELL</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl text-[#111111]">Working in Interactive Mode</h2>
+        </div>
+        <span class="font-code text-xs font-bold">Click any command button to run in the Shell!</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Left 5 Cols: Explanation + Quick Command Buttons -->
+        <div class="md:col-span-5 nb-card bg-white p-3 sm:p-4 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-extrabold text-sm sm:text-base text-[#2563EB]">How Interactive Mode Works</h3>
+            <ul class="mt-1.5 space-y-1.5 text-xs sm:text-sm font-medium">
+              <li>• Open <strong>IDLE</strong> from your Start Menu or Applications folder.</li>
+              <li>• Wait for the three chevrons: <code class="font-code font-bold text-[#770000] bg-[#FAF8F5] px-1 border border-[#111111] rounded">&gt;&gt;&gt;</code></li>
+              <li>• Type a statement and press <strong>Enter</strong> to execute instantly.</li>
+            </ul>
+          </div>
+
+          <div class="mt-2 pt-2 border-t-2 border-dashed border-[#111111]">
+            <div class="font-code text-[11px] font-bold mb-1.5">TRY THESE COMMANDS:</div>
+            <div class="grid grid-cols-1 gap-1.5">
+              <button onclick="runShellPreset('print(&quot;Hello World!&quot;)', 'Hello World!')"
+                class="nb-btn bg-[#00E676] text-[#111111] text-left font-code text-xs px-3 py-1.5">
+                &gt;&gt;&gt; print("Hello World!")
+              </button>
+              <button onclick="runShellPreset('25 + 75', '100')"
+                class="nb-btn bg-[#FFE600] text-[#111111] text-left font-code text-xs px-3 py-1.5">
+                &gt;&gt;&gt; 25 + 75
+              </button>
+              <button onclick="runShellPreset('&quot;Py&quot; * 3', '\'PyPyPy\'')"
+                class="nb-btn bg-[#B388FF] text-[#111111] text-left font-code text-xs px-3 py-1.5">
+                &gt;&gt;&gt; "Py" * 3
+              </button>
+              <button onclick="clearInteractiveShell()"
+                class="nb-btn bg-[#FAF8F5] text-[#111111] text-center font-code text-xs px-3 py-1">
+                Clear Shell Output
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Live Simulated IDLE Shell -->
+        <div class="md:col-span-7 idle-window flex flex-col justify-between">
+          <div>
+            <div class="idle-titlebar">
+              <span>🐍 IDLE Shell 3.12.7 — Interactive Mode</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="idle-menubar">
+              <span>File</span><span>Edit</span><span>Shell</span><span>Debug</span><span>Options</span><span>Help</span>
+            </div>
+            <div id="liveShellOutput" class="p-3 text-xs sm:text-sm space-y-1.5 bg-white overflow-y-auto max-h-[44vh]">
+              <div class="text-gray-500 text-xs">Python 3.12.7 Interactive Shell Ready.</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"I love coding!"</span>)</div>
+              <div class="py-out">I love coding!</div>
+            </div>
+          </div>
+          <div class="bg-[#F3F4F6] border-t-2 border-[#111111] px-3 py-1.5 font-code text-xs flex items-center justify-between">
+            <span><span class="py-prompt">&gt;&gt;&gt; </span>Ready for next command</span>
+            <span class="text-[10px] bg-[#00E676] px-2 py-0.5 border border-[#111111] rounded font-bold">INSTANT EXECUTION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 10: PRINTING A MESSAGE (print() Function)
+         ====================================================================== -->
+    <section id="slide-10" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-4">
+      <div class="bg-white border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-[#00E676] px-2 py-0.5 border border-[#111111] rounded">10 // DISPLAYING OUTPUT</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl md:text-3xl text-[#111111]">Printing a Message with <code class="font-code text-[#2563EB]">print()</code></h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Left: What is print() & Why is it used? -->
+        <div class="nb-card bg-[#2563EB] text-white p-4 flex flex-col justify-between">
+          <div>
+            <span class="font-code text-xs font-bold bg-[#FFE600] text-[#111111] px-2 py-0.5 rounded border border-[#111111]">WHAT &amp; WHY?</span>
+            <h3 class="font-display font-black text-lg sm:text-xl mt-2">What is <code class="font-code text-[#FFE600]">print()</code>?</h3>
+            <p class="text-xs sm:text-sm mt-1 leading-relaxed">
+              <code class="font-code font-bold">print()</code> is a built-in Python command that sends text, numbers, or calculation results onto your computer screen so the user can read them.
+            </p>
+
+            <h3 class="font-display font-black text-base sm:text-lg mt-3 text-[#FFE600]">Golden Rule of Quotes:</h3>
+            <p class="text-xs sm:text-sm mt-1">
+              Text messages must always be enclosed inside double quotes <code class="font-code bg-white text-[#111111] px-1 rounded">" "</code> or single quotes <code class="font-code bg-white text-[#111111] px-1 rounded">' '</code>. Numbers do not need quotes!
+            </p>
+          </div>
+
+          <div class="bg-white text-[#111111] border-2 border-[#111111] rounded-xl p-2.5 font-code text-xs font-bold">
+            Syntax: <span class="text-[#900090]">print</span>(<span class="text-[#00AA00]">"Your message here"</span>)
+          </div>
+        </div>
+
+        <!-- Right: Authentic IDLE Code & Output Examples -->
+        <div class="idle-window flex flex-col justify-between">
+          <div>
+            <div class="idle-titlebar">
+              <span>🐍 IDLE Shell — print() Examples</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="p-3.5 text-xs sm:text-sm space-y-2 bg-white">
+              <div>
+                <div class="py-comment"># 1. Printing text with double quotes</div>
+                <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Welcome to Python!"</span>)</div>
+                <div class="py-out">Welcome to Python!</div>
+              </div>
+              <div>
+                <div class="py-comment"># 2. Printing text with single quotes</div>
+                <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">'Coding is awesome!'</span>)</div>
+                <div class="py-out">Coding is awesome!</div>
+              </div>
+              <div>
+                <div class="py-comment"># 3. Printing a number or calculation</div>
+                <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(2026)</div>
+                <div class="py-out">2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-[#FFE600] border-t-2 border-[#111111] px-3 py-1.5 text-xs font-bold">
+            Note: Python is case-sensitive! Always write <code class="font-code">print()</code> in lowercase, never <code class="font-code text-[#DD0000]">Print()</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 11: USING IDLE AS A CALCULATOR
+         ====================================================================== -->
+    <section id="slide-11" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="bg-[#FFE600] border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-white px-2 py-0.5 border border-[#111111] rounded">11 // ARITHMETIC</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl md:text-3xl text-[#111111]">Using IDLE as a Calculator</h2>
+        </div>
+        <span class="font-code text-xs font-bold">Type math expressions directly at &gt;&gt;&gt;</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Left 6 Cols: Operators Table -->
+        <div class="md:col-span-6 nb-card bg-white p-3 sm:p-4 flex flex-col justify-between">
+          <h3 class="font-display font-extrabold text-sm sm:text-base border-b-2 border-[#111111] pb-1">Python Arithmetic Operators</h3>
+          <div class="space-y-1.5 text-xs sm:text-sm font-code my-auto">
+            <div class="flex justify-between items-center p-1.5 bg-[#FAF8F5] border border-[#111111] rounded">
+              <span><strong class="text-[#2563EB]">+</strong> Addition</span>
+              <span>15 + 5 → <strong>20</strong></span>
+            </div>
+            <div class="flex justify-between items-center p-1.5 bg-[#FAF8F5] border border-[#111111] rounded">
+              <span><strong class="text-[#2563EB]">-</strong> Subtraction</span>
+              <span>20 - 8 → <strong>12</strong></span>
+            </div>
+            <div class="flex justify-between items-center p-1.5 bg-[#FAF8F5] border border-[#111111] rounded">
+              <span><strong class="text-[#2563EB]">*</strong> Multiplication</span>
+              <span>6 * 7 → <strong>42</strong></span>
+            </div>
+            <div class="flex justify-between items-center p-1.5 bg-[#FAF8F5] border border-[#111111] rounded">
+              <span><strong class="text-[#2563EB]">/</strong> Division</span>
+              <span>15 / 2 → <strong>7.5</strong></span>
+            </div>
+            <div class="flex justify-between items-center p-1.5 bg-[#FFE600] border border-[#111111] rounded">
+              <span><strong>//</strong> Floor Division</span>
+              <span>15 // 2 → <strong>7</strong></span>
+            </div>
+            <div class="flex justify-between items-center p-1.5 bg-[#00E676] border border-[#111111] rounded">
+              <span><strong>%</strong> Remainder (Mod)</span>
+              <span>15 % 2 → <strong>1</strong></span>
+            </div>
+            <div class="flex justify-between items-center p-1.5 bg-[#B388FF] border border-[#111111] rounded">
+              <span><strong>**</strong> Exponent (Power)</span>
+              <span>2 ** 3 → <strong>8</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: IDLE Shell Math Session -->
+        <div class="md:col-span-6 idle-window flex flex-col justify-between">
+          <div>
+            <div class="idle-titlebar">
+              <span>🐍 IDLE Shell — Instant Math</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="p-3.5 text-xs sm:text-sm space-y-1.5 bg-white">
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>45 + 55</div>
+              <div class="py-out">100</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>12 * 10</div>
+              <div class="py-out">120</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>(10 + 5) * 2</div>
+              <div class="py-out">30</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>17 % 5</div>
+              <div class="py-out">2</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>3 ** 2</div>
+              <div class="py-out">9</div>
+            </div>
+          </div>
+          <div class="bg-[#2563EB] text-white border-t-2 border-[#111111] px-3 py-2 text-xs font-semibold">
+            Python follows <strong>BODMAS / PEMDAS</strong> order of operations automatically!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 12: VARIABLES & ASSIGNMENT IN PYTHON
+         ====================================================================== -->
+    <section id="slide-12" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="bg-white border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-[#B388FF] px-2 py-0.5 border border-[#111111] rounded">12 // STORING DATA</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl md:text-3xl text-[#111111]">Variables &amp; Assignment in Python</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Left 6 Cols: Concept + Storage Box Analogy -->
+        <div class="md:col-span-6 nb-card bg-[#FFE600] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-black text-base sm:text-lg">What is a Variable?</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              A <strong>variable</strong> is a named storage container in the computer's memory (RAM) used to store a value that can be used or changed later.
+            </p>
+
+            <h3 class="font-display font-black text-base sm:text-lg mt-3">How is it Stored &amp; Assigned?</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              We use the single equals sign (<code class="font-code font-bold bg-white px-1.5 border border-[#111111] rounded">=</code>) called the <strong>Assignment Operator</strong> to put a value inside the labeled memory box.
+            </p>
+          </div>
+
+          <!-- Visual Memory Boxes Diagram -->
+          <div class="grid grid-cols-2 gap-2.5 mt-2">
+            <div class="bg-white border-[2.5px] border-[#111111] rounded-xl p-2.5 text-center shadow-[3px_3px_0px_#111111]">
+              <div class="font-code text-xs font-bold bg-[#2563EB] text-white px-2 py-0.5 rounded inline-block">label: score</div>
+              <div class="font-display font-black text-2xl sm:text-3xl mt-1.5 text-[#111111]">100</div>
+              <div class="text-[10px] font-code text-gray-500 mt-0.5">Memory Box #1</div>
+            </div>
+            <div class="bg-white border-[2.5px] border-[#111111] rounded-xl p-2.5 text-center shadow-[3px_3px_0px_#111111]">
+              <div class="font-code text-xs font-bold bg-[#00E676] text-[#111111] px-2 py-0.5 rounded border border-[#111111] inline-block">label: player</div>
+              <div class="font-display font-black text-xl sm:text-2xl mt-1.5 text-[#111111]">"Aarav"</div>
+              <div class="text-[10px] font-code text-gray-500 mt-0.5">Memory Box #2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: Code in Action -->
+        <div class="md:col-span-6 idle-window flex flex-col justify-between">
+          <div>
+            <div class="idle-titlebar">
+              <span>🐍 IDLE Shell — Creating &amp; Updating Variables</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="p-3.5 text-xs sm:text-sm space-y-1.5 bg-white">
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>score = 100</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>player = <span class="py-str">"Aarav"</span></div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(player, score)</div>
+              <div class="py-out">Aarav 100</div>
+              <div class="py-comment pt-1"># Updating the variable's value</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>score = score + 50</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(score)</div>
+              <div class="py-out">150</div>
+            </div>
+          </div>
+          <div class="bg-[#111111] text-white px-3 py-2 text-xs font-code">
+            Remember: <span class="text-[#FFE600]">variable_name = value</span> (Name always on the LEFT!)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 13: RULES FOR NAMING VARIABLES
+         ====================================================================== -->
+    <section id="slide-13" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="bg-white border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex items-center justify-between">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-[#FFE600] px-2 py-0.5 border border-[#111111] rounded">13 // NAMING CONVENTIONS</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl md:text-3xl text-[#111111]">Rules to Write a Variable Name</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Valid Rules (DO's) -->
+        <div class="nb-card bg-[#00E676] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div>
+            <div class="inline-block bg-[#111111] text-[#00E676] font-code text-xs font-bold px-2.5 py-0.5 rounded">✅ VALID RULES (ALLOWED)</div>
+            <ul class="mt-2.5 space-y-2 text-xs sm:text-sm font-semibold">
+              <li class="bg-white border-2 border-[#111111] rounded-lg p-2">
+                <strong>1. Start with a letter or underscore (<code class="font-code">_</code>):</strong><br/>
+                <code class="font-code text-[#008800]">name = "Diya"</code>, <code class="font-code text-[#008800]">_total = 50</code>
+              </li>
+              <li class="bg-white border-2 border-[#111111] rounded-lg p-2">
+                <strong>2. Use letters, digits (0–9), and underscores:</strong><br/>
+                <code class="font-code text-[#008800]">level2 = 10</code>, <code class="font-code text-[#008800]">student_age = 11</code>
+              </li>
+              <li class="bg-white border-2 border-[#111111] rounded-lg p-2">
+                <strong>3. Case-Sensitive:</strong><br/>
+                <code class="font-code">age</code>, <code class="font-code">Age</code>, and <code class="font-code">AGE</code> are 3 different variables!
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Invalid Rules (DON'Ts) -->
+        <div class="nb-card bg-[#FF4D4D] text-white p-3.5 sm:p-4 flex flex-col justify-between">
+          <div>
+            <div class="inline-block bg-[#111111] text-[#FFE600] font-code text-xs font-bold px-2.5 py-0.5 rounded">❌ INVALID NAMES (SYNTAX ERROR)</div>
+            <ul class="mt-2.5 space-y-2 text-xs sm:text-sm font-semibold text-[#111111]">
+              <li class="bg-white border-2 border-[#111111] rounded-lg p-2">
+                <strong>1. Cannot start with a number:</strong><br/>
+                <code class="font-code text-[#DD0000]">2level = 10</code> → <span class="text-[#DD0000]">SyntaxError!</span>
+              </li>
+              <li class="bg-white border-2 border-[#111111] rounded-lg p-2">
+                <strong>2. No spaces or special symbols (<code class="font-code">- @ $ %</code>):</strong><br/>
+                <code class="font-code text-[#DD0000]">my score = 5</code> or <code class="font-code text-[#DD0000]">my-score = 5</code> → <span class="text-[#DD0000]">Error!</span>
+              </li>
+              <li class="bg-white border-2 border-[#111111] rounded-lg p-2">
+                <strong>3. Cannot use Python Reserved Keywords:</strong><br/>
+                <code class="font-code text-[#DD0000]">print = 5</code>, <code class="font-code text-[#DD0000]">for = 2</code>, <code class="font-code text-[#DD0000]">if = 1</code> → <span class="text-[#DD0000]">Not Allowed!</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 14: WORKING IN SCRIPT MODE (Create, Save & Run .py File)
+         ====================================================================== -->
+    <section id="slide-14" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2 sm:gap-3">
+      <div class="bg-[#FFE600] border-[3px] border-[#111111] rounded-xl px-4 py-1.5 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[10px] font-bold bg-white px-2 py-0.5 border border-[#111111] rounded">14 // SAVING PROGRAMS</span>
+          <h2 class="font-display font-black text-base sm:text-2xl text-[#111111]">Working in Script Mode: Create, Save &amp; Run</h2>
+        </div>
+        <span class="font-code text-xs font-bold bg-[#111111] text-[#00E676] px-2.5 py-0.5 rounded">Shortcut: F5 to Run!</span>
+      </div>
+
+      <!-- 4-Step Workflow Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="nb-card-sm bg-white p-2 text-xs">
+          <span class="font-code font-bold bg-[#2563EB] text-white px-1.5 rounded">STEP 1</span>
+          <div class="font-bold mt-1">Create New File</div>
+          <div class="text-[11px] text-gray-700">Click <strong>File → New File</strong> (or press <code class="font-code">Ctrl + N</code>).</div>
+        </div>
+        <div class="nb-card-sm bg-white p-2 text-xs">
+          <span class="font-code font-bold bg-[#2563EB] text-white px-1.5 rounded">STEP 2</span>
+          <div class="font-bold mt-1">Write Your Code</div>
+          <div class="text-[11px] text-gray-700">Type multiple Python instructions in the editor.</div>
+        </div>
+        <div class="nb-card-sm bg-white p-2 text-xs">
+          <span class="font-code font-bold bg-[#2563EB] text-white px-1.5 rounded">STEP 3</span>
+          <div class="font-bold mt-1">Save as .py</div>
+          <div class="text-[11px] text-gray-700">Click <strong>File → Save</strong> (<code class="font-code">Ctrl + S</code>) as <code class="font-code font-bold">greet.py</code>.</div>
+        </div>
+        <div class="nb-card-sm bg-[#00E676] p-2 text-xs">
+          <span class="font-code font-bold bg-[#111111] text-[#FFE600] px-1.5 rounded">STEP 4</span>
+          <div class="font-bold mt-1">Run the Module</div>
+          <div class="text-[11px] text-[#111111]">Click <strong>Run → Run Module</strong> or press <strong>F5</strong>!</div>
+        </div>
+      </div>
+
+      <!-- Dual Authentic Windows: Left = Editor Window, Right = Shell Output Window -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 max-h-[48vh]">
+        <!-- Editor Window -->
+        <div class="idle-window flex flex-col justify-between">
+          <div>
+            <div class="idle-titlebar bg-[#E0F2FE]">
+              <span>📄 greet.py - C:/Users/Student/greet.py (3.12.7)</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="idle-menubar">
+              <span>File</span><span>Edit</span><span>Format</span><span class="bg-[#FFE600] px-1 font-bold border border-[#111111]">Run → Run Module (F5)</span>
+            </div>
+            <div class="p-3 text-xs sm:text-sm space-y-1 bg-white">
+              <div class="py-comment"># My First Python Script</div>
+              <div>city = <span class="py-str">"Bengaluru"</span></div>
+              <div>grade = 6</div>
+              <div><span class="py-builtin">print</span>(<span class="py-str">"City:"</span>, city)</div>
+              <div><span class="py-builtin">print</span>(<span class="py-str">"Grade:"</span>, grade)</div>
+            </div>
+          </div>
+          <div class="bg-[#F3F4F6] border-t border-gray-300 px-3 py-1 text-[10px] font-bold">
+            Editor Window (Write &amp; Save .py file here)
+          </div>
+        </div>
+
+        <!-- Output Shell Window -->
+        <div class="idle-window flex flex-col justify-between">
+          <div>
+            <div class="idle-titlebar bg-[#00E676]">
+              <span>🐍 IDLE Shell 3.12.7 — Output Window</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="p-3 text-xs sm:text-sm space-y-1 bg-white">
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-out">=========== RESTART: C:/Users/Student/greet.py ===========</span></div>
+              <div class="py-out">City: Bengaluru</div>
+              <div class="py-out">Grade: 6</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span></div>
+            </div>
+          </div>
+          <div class="bg-[#F3F4F6] border-t border-gray-300 px-3 py-1 text-[10px] font-bold">
+            Shell Window (Output automatically appears here after pressing F5)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 15: BASIC DATA TYPES (int, float, str)
+         ====================================================================== -->
+    <section id="slide-15" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="bg-white border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-[#00E5FF] px-2 py-0.5 border border-[#111111] rounded">15 // CLASSIFICATION</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl md:text-3xl text-[#111111]">Basic Data Types in Python</h2>
+        </div>
+        <span class="text-xs sm:text-sm font-semibold">A <strong>Data Type</strong> tells Python what kind of value is stored inside a variable.</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 flex-1 max-h-[54vh]">
+        <!-- 1. Integer (int) -->
+        <div class="nb-card bg-[#FFE600] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-code text-xs font-bold bg-[#111111] text-[#FFE600] px-2.5 py-0.5 rounded">int</span>
+              <span class="text-2xl">🔢</span>
+            </div>
+            <h3 class="font-display font-black text-lg sm:text-xl mt-2">Integer (<code class="font-code">int</code>)</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              Whole numbers (positive, negative, or zero) <strong>without</strong> any decimal point.
+            </p>
+          </div>
+          <div class="bg-white border-2 border-[#111111] rounded-lg p-2.5 font-code text-xs mt-2">
+            <div>age = <strong>12</strong></div>
+            <div>temp = <strong>-5</strong></div>
+            <div class="text-[#2563EB] mt-1">type(age) → &lt;class 'int'&gt;</div>
+          </div>
+        </div>
+
+        <!-- 2. Float (float) -->
+        <div class="nb-card bg-[#00E676] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-code text-xs font-bold bg-[#111111] text-[#00E676] px-2.5 py-0.5 rounded">float</span>
+              <span class="text-2xl">📏</span>
+            </div>
+            <h3 class="font-display font-black text-lg sm:text-xl mt-2">Float (<code class="font-code">float</code>)</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              Numbers that contain a <strong>decimal point</strong> (fractional values).
+            </p>
+          </div>
+          <div class="bg-white border-2 border-[#111111] rounded-lg p-2.5 font-code text-xs mt-2">
+            <div>height = <strong>148.5</strong></div>
+            <div>price = <strong>49.99</strong></div>
+            <div class="text-[#2563EB] mt-1">type(height) → &lt;class 'float'&gt;</div>
+          </div>
+        </div>
+
+        <!-- 3. String (str) -->
+        <div class="nb-card bg-[#B388FF] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-code text-xs font-bold bg-[#111111] text-[#B388FF] px-2.5 py-0.5 rounded">str</span>
+              <span class="text-2xl">🔤</span>
+            </div>
+            <h3 class="font-display font-black text-lg sm:text-xl mt-2">String (<code class="font-code">str</code>)</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              A sequence of characters, words, or sentences wrapped inside quotes (<code class="font-code">" "</code> or <code class="font-code">' '</code>).
+            </p>
+          </div>
+          <div class="bg-white border-2 border-[#111111] rounded-lg p-2.5 font-code text-xs mt-2">
+            <div>country = <span class="text-[#008800]">"India"</span></div>
+            <div>pin = <span class="text-[#008800]">"586101"</span></div>
+            <div class="text-[#2563EB] mt-1">type(country) → &lt;class 'str'&gt;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#111111] text-white rounded-xl px-4 py-2 font-code text-xs text-center">
+        Tip: Use <span class="text-[#FFE600]">type(variable)</span> in IDLE anytime to check which data type Python assigned!
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 16: FUNCTIONS, print() SEPARATOR & input() FUNCTION
+         ====================================================================== -->
+    <section id="slide-16" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2 sm:gap-3">
+      <!-- Top Box: What is a Function? -->
+      <div class="nb-card bg-[#2563EB] text-white p-2.5 sm:p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[10px] font-bold bg-[#FFE600] text-[#111111] px-2 py-0.5 rounded border border-[#111111]">16 // BUILT-IN FUNCTIONS</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl mt-0.5">Functions, <code class="font-code text-[#FFE600]">sep=</code> &amp; <code class="font-code text-[#00E676]">input()</code></h2>
+        </div>
+        <div class="bg-white text-[#111111] border-2 border-[#111111] rounded-xl px-3 py-1.5 max-w-lg text-xs sm:text-sm font-semibold">
+          <strong>What is a Function?</strong> A function is like a <strong>mini-machine</strong> with parentheses <code class="font-code font-bold">()</code>—you feed it an input, it performs a specific job, and gives you an output!
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 max-h-[64vh]">
+        <!-- Left: Using Separator (sep=) in print() -->
+        <div class="nb-card bg-white p-3 sm:p-4 flex flex-col justify-between">
+          <div>
+            <span class="font-code text-xs font-bold bg-[#FFE600] px-2 py-0.5 border border-[#111111] rounded">1. SEPARATOR IN print()</span>
+            <h3 class="font-display font-extrabold text-base sm:text-lg mt-1.5">Customizing Gaps with <code class="font-code text-[#2563EB]">sep=</code></h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              By default, commas in <code class="font-code">print()</code> put a single space between items. Add <code class="font-code font-bold">sep="..."</code> to place any symbol between them!
+            </p>
+          </div>
+
+          <div class="idle-window mt-2">
+            <div class="idle-titlebar"><span>🐍 IDLE — sep= Example</span><span>— □ ✕</span></div>
+            <div class="p-2.5 text-xs space-y-1.5 bg-white">
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"04"</span>, <span class="py-str">"12"</span>, <span class="py-str">"2026"</span>, sep=<span class="py-str">"-"</span>)</div>
+              <div class="py-out">04-12-2026</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Apple"</span>, <span class="py-str">"Mango"</span>, sep=<span class="py-str">" ★ "</span>)</div>
+              <div class="py-out">Apple ★ Mango</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Using input() Function -->
+        <div class="nb-card bg-white p-3 sm:p-4 flex flex-col justify-between">
+          <div>
+            <span class="font-code text-xs font-bold bg-[#00E676] px-2 py-0.5 border border-[#111111] rounded">2. TAKING USER INPUT</span>
+            <h3 class="font-display font-extrabold text-base sm:text-lg mt-1.5">Asking Questions with <code class="font-code text-[#2563EB]">input()</code></h3>
+            <p class="text-xs sm:text-sm font-medium mt-1">
+              <code class="font-code font-bold">input()</code> pauses the program, displays a prompt message, and stores whatever the user types on the keyboard (always as a <strong>String</strong>).
+            </p>
+          </div>
+
+          <div class="idle-window mt-2">
+            <div class="idle-titlebar"><span>🐍 IDLE — input() Example</span><span>— □ ✕</span></div>
+            <div class="p-2.5 text-xs space-y-1.5 bg-white">
+              <div><span class="py-prompt">&gt;&gt;&gt; </span>name = <span class="py-builtin">input</span>(<span class="py-str">"Enter your name: "</span>)</div>
+              <div class="text-gray-800">Enter your name: <span class="font-bold underline">Kabir</span></div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Hello,"</span>, name)</div>
+              <div class="py-out">Hello, Kabir</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 17: ESCAPE SEQUENCES (\n, \t), COMMAS & TYPEERROR ACTIVITY
+         ====================================================================== -->
+    <section id="slide-17" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2 sm:gap-3">
+      <div class="bg-white border-[3px] border-[#111111] rounded-xl px-4 py-1.5 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[10px] font-bold bg-[#FF4D4D] text-white px-2 py-0.5 border border-[#111111] rounded">17 // FORMATTING &amp; DEBUGGING</span>
+          <h2 class="font-display font-black text-base sm:text-2xl text-[#111111]">Escape Sequences (<code class="font-code">\n</code>, <code class="font-code">\t</code>), Commas &amp; Spot the <code class="font-code text-[#DD0000]">TypeError</code>!</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 max-h-[70vh]">
+        <!-- Left 6 Cols: \n, \t, and Comma Separator -->
+        <div class="lg:col-span-6 nb-card bg-[#FFE600] p-3 flex flex-col justify-between">
+          <div class="grid grid-cols-3 gap-1.5 text-xs">
+            <div class="bg-white border-2 border-[#111111] rounded-lg p-2">
+              <code class="font-code font-bold text-[#2563EB] text-sm">\n</code>
+              <div class="font-bold mt-0.5">New Line</div>
+              <div class="text-[11px] text-gray-600">Jumps cursor to next line.</div>
+            </div>
+            <div class="bg-white border-2 border-[#111111] rounded-lg p-2">
+              <code class="font-code font-bold text-[#2563EB] text-sm">\t</code>
+              <div class="font-bold mt-0.5">Tab Space</div>
+              <div class="text-[11px] text-gray-600">Adds wide column spacing.</div>
+            </div>
+            <div class="bg-white border-2 border-[#111111] rounded-lg p-2">
+              <code class="font-code font-bold text-[#2563EB] text-sm">,</code>
+              <div class="font-bold mt-0.5">Comma</div>
+              <div class="text-[11px] text-gray-600">Joins text &amp; numbers safely.</div>
+            </div>
+          </div>
+
+          <div class="idle-window mt-2">
+            <div class="idle-titlebar"><span>🐍 IDLE — Escape Sequences &amp; Comma</span><span>— □ ✕</span></div>
+            <div class="p-2.5 text-xs space-y-1 bg-white">
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Line 1\nLine 2"</span>)</div>
+              <div class="py-out">Line 1<br/>Line 2</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Name:\tAarav"</span>)</div>
+              <div class="py-out">Name: &nbsp;&nbsp;&nbsp;&nbsp;Aarav</div>
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Age:"</span>, 11)</div>
+              <div class="py-out">Age: 11</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: Interactive Bug Hunter (TypeError Activity) -->
+        <div class="lg:col-span-6 nb-card bg-white p-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-code text-xs font-bold bg-[#FF4D4D] text-white px-2 py-0.5 border border-[#111111] rounded">🐞 BUG HUNTER ACTIVITY</span>
+              <span class="font-code text-[11px] font-bold">Fix the TypeError!</span>
+            </div>
+            <p class="text-xs font-semibold mt-1">
+              Why does <code class="font-code bg-[#FAF8F5] px-1 border border-[#111111] rounded">print("Age: " + 11)</code> crash? Because Python cannot glue (<code class="font-code">+</code>) a <strong>String</strong> and an <strong>Integer</strong> together!
+            </p>
+          </div>
+
+          <!-- Interactive Bug/Fix Display -->
+          <div id="typeErrorWindow" class="idle-window my-1.5">
+            <div class="idle-titlebar"><span>🐍 IDLE Shell — Error vs Fix</span><span>— □ ✕</span></div>
+            <div id="typeErrorContent" class="p-2.5 text-xs space-y-1 bg-white">
+              <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Age: "</span> + 11)</div>
+              <div class="py-err">Traceback (most recent call last):<br/>TypeError: can only concatenate str (not "int") to str</div>
+            </div>
+          </div>
+
+          <!-- Toggle Fix Buttons -->
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="showTypeErrorState('bug')" class="nb-btn bg-[#FF4D4D] text-white text-[11px] px-2.5 py-1 flex-1">
+              ❌ Show Bug
+            </button>
+            <button onclick="showTypeErrorState('comma')" class="nb-btn bg-[#00E676] text-[#111111] text-[11px] px-2.5 py-1 flex-1">
+              ✅ Fix 1: Use Comma (,)
+            </button>
+            <button onclick="showTypeErrorState('str')" class="nb-btn bg-[#FFE600] text-[#111111] text-[11px] px-2.5 py-1 flex-1">
+              ✅ Fix 2: Use str(11)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 18: HANDS-ON CODING MISSION (FINAL ACTIVITY)
+         ====================================================================== -->
+    <section id="slide-18" class="slide-panel flex-col justify-center max-w-6xl mx-auto gap-2.5 sm:gap-3.5">
+      <div class="bg-[#00E676] border-[3px] border-[#111111] rounded-xl px-4 py-2 shadow-[4px_4px_0px_#111111] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-code text-[11px] font-bold bg-[#111111] text-[#FFE600] px-2 py-0.5 rounded">18 // FINAL CODING MISSION</span>
+          <h2 class="font-display font-black text-lg sm:text-2xl md:text-3xl text-[#111111]">Activity: Build Your Digital Student ID Card!</h2>
+        </div>
+        <span class="font-code text-xs font-bold bg-white px-2.5 py-1 border-2 border-[#111111] rounded">Use Script Mode (.py)</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 flex-1 max-h-[68vh]">
+        <!-- Left 6 Cols: Mission Checklist -->
+        <div class="md:col-span-6 nb-card bg-white p-3.5 sm:p-4 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-black text-base sm:text-lg text-[#2563EB]">Your Step-by-Step Task:</h3>
+            <ol class="mt-2 space-y-2 text-xs sm:text-sm font-medium">
+              <li class="flex items-start gap-2">
+                <span class="font-code font-bold bg-[#FFE600] border border-[#111111] px-1.5 rounded">1</span>
+                <span>Open IDLE and create a new file (<code class="font-code font-bold">Ctrl + N</code>). Save it as <code class="font-code font-bold">id_card.py</code>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-code font-bold bg-[#FFE600] border border-[#111111] px-1.5 rounded">2</span>
+                <span>Use <code class="font-code font-bold">input()</code> to ask for your <strong>Name</strong>, <strong>Hobby</strong>, and store your <strong>Age</strong> in a variable.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-code font-bold bg-[#FFE600] border border-[#111111] px-1.5 rounded">3</span>
+                <span>Use <code class="font-code font-bold">print()</code> with <code class="font-code font-bold">\n</code> (new line), <code class="font-code font-bold">\t</code> (tab), and <code class="font-code font-bold">sep="-"</code> to format your card!</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-code font-bold bg-[#00E676] border border-[#111111] px-1.5 rounded">4</span>
+                <span>Press <strong>F5</strong> to run your program and test it in the IDLE Shell!</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bg-[#FFE600] border-2 border-[#111111] rounded-xl p-2.5 text-center shadow-[3px_3px_0px_#111111]">
+            <div class="font-code text-[10px] font-bold uppercase">PRESENTATION CREDITS</div>
+            <div class="font-display font-black text-base sm:text-xl text-[#111111]">Presentation by Omkar RG</div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: Starter Code Template in IDLE Editor -->
+        <div class="md:col-span-6 idle-window flex flex-col justify-between">
+          <div>
+            <div class="idle-titlebar bg-[#FFE600]">
+              <span>📄 id_card.py — Starter Code Template</span>
+              <span>— □ ✕</span>
+            </div>
+            <div class="p-3 text-xs sm:text-sm space-y-1 bg-white">
+              <div class="py-comment"># Save as id_card.py and press F5!</div>
+              <div>name = <span class="py-builtin">input</span>(<span class="py-str">"Enter your name: "</span>)</div>
+              <div>hobby = <span class="py-builtin">input</span>(<span class="py-str">"Favorite hobby: "</span>)</div>
+              <div>age = 11</div>
+              <div class="pt-1"><span class="py-builtin">print</span>(<span class="py-str">"\n--- STUDENT ID CARD ---"</span>)</div>
+              <div><span class="py-builtin">print</span>(<span class="py-str">"Name:\t"</span>, name)</div>
+              <div><span class="py-builtin">print</span>(<span class="py-str">"Age:\t"</span>, age)</div>
+              <div><span class="py-builtin">print</span>(<span class="py-str">"Hobby:\t"</span>, hobby)</div>
+              <div><span class="py-builtin">print</span>(<span class="py-str">"Code"</span>, <span class="py-str">"Python"</span>, <span class="py-str">"2026"</span>, sep=<span class="py-str">" - "</span>)</div>
+            </div>
+          </div>
+          <div class="bg-[#111111] text-[#00E676] px-3 py-1.5 text-xs font-code flex justify-between">
+            <span>Bonus Challenge: Add your favorite subject!</span>
+            <button onclick="goToSlide(0)" class="underline text-[#FFE600] font-bold cursor-pointer">↺ Slide 1</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       PERSISTENT BOTTOM NAVIGATION BAR WITH CREDITS ON EVERY SLIDE
+       ======================================================================== -->
+  <footer class="w-full h-12 sm:h-14 px-3 sm:px-6 bg-white border-t-[3px] border-[#111111] flex items-center justify-between shrink-0 z-30">
+    <!-- Previous Button -->
+    <button id="prevBtn" onclick="changeSlide(-1)" disabled
+      class="nb-btn bg-[#FAF8F5] text-[#111111] text-xs sm:text-sm px-3 py-1.5 sm:px-4 flex items-center gap-1">
+      <span>←</span>
+      <span>PREV</span>
+    </button>
+
+    <!-- Center: Persistent Credits Badge + Compact Slide Indicator -->
+    <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center">
+      <span class="font-display font-extrabold text-[11px] sm:text-xs bg-[#FFE600] text-[#111111] px-2.5 py-0.5 border-2 border-[#111111] rounded-md shadow-[2px_2px_0px_#111111]">
+        Presentation by Omkar RG
+      </span>
+      <div id="slideDotsContainer" class="hidden lg:flex items-center gap-1" aria-label="Slide navigation dots"></div>
+    </div>
+
+    <!-- Next Button -->
+    <button id="nextBtn" onclick="changeSlide(1)"
+      class="nb-btn bg-[#FFE600] text-[#111111] text-xs sm:text-sm px-3 py-1.5 sm:px-4 flex items-center gap-1">
+      <span>NEXT</span>
+      <span>→</span>
+    </button>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE PRESENTATION JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    const totalSlides = 18;
+    let currentSlideIndex = 0;
+    let slide1Revealed = false;
+    let robotTimer = null;
+
+    const slideTopics = [
+      "// 01: INTRODUCTION TO PYTHON",
+      "// 02: WHAT IS PROGRAMMING?",
+      "// 03: HISTORY OF PYTHON",
+      "// 04: FEATURES OF PYTHON",
+      "// 05: APPLICATIONS OF PYTHON",
+      "// 06: DOWNLOADING & INSTALLING PYTHON",
+      "// 07: INTERACTIVE VS SCRIPT MODE",
+      "// 08: WHAT IS IDLE & COMPONENTS",
+      "// 09: WORKING IN INTERACTIVE MODE",
+      "// 10: PRINTING WITH print()",
+      "// 11: USING IDLE AS A CALCULATOR",
+      "// 12: VARIABLES & ASSIGNMENT",
+      "// 13: VARIABLE NAMING RULES",
+      "// 14: WORKING IN SCRIPT MODE",
+      "// 15: BASIC DATA TYPES (int, float, str)",
+      "// 16: FUNCTIONS, sep= & input()",
+      "// 17: ESCAPE SEQUENCES & TypeError",
+      "// 18: FINAL CODING ACTIVITY"
+    ];
+
+    const featureDetails = [
+      {
+        text: "Displaying a message takes just one short, readable line of code!",
+        code: 'print("Welcome to Python!")'
+      },
+      {
+        text: "Download Python freely from python.org on any home or school computer.",
+        code: "# 100% Free & Open Source Software"
+      },
+      {
+        text: "A Python program written on Windows runs identically on macOS and Linux.",
+        code: "import platform; print(platform.system())"
+      },
+      {
+        text: "Import built-in modules for random numbers, math, and turtle graphics.",
+        code: "import random; print(random.randint(1, 10))"
+      },
+      {
+        text: "Code runs line-by-line, pinpointing the exact line if an error occurs.",
+        code: ">>> 50 * 4  # Instant Output: 200"
+      }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      buildDots();
+      prepareKineticText();
+      updateUI();
+    });
+
+    function buildDots() {
+      const container = document.getElementById("slideDotsContainer");
+      container.innerHTML = "";
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement("button");
+        dot.setAttribute("aria-label", `Slide ${i + 1}`);
+        dot.onclick = () => goToSlide(i);
+        dot.className = "w-2 h-2 rounded-full border border-[#111111] transition-all cursor-pointer";
+        container.appendChild(dot);
+      }
+    }
+
+    function changeSlide(dir) {
+      const next = currentSlideIndex + dir;
+      if (next >= 0 && next < totalSlides) goToSlide(next);
+    }
+
+    function goToSlide(idx) {
+      document.querySelectorAll(".slide-panel").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      currentSlideIndex = idx;
+      updateUI();
+    }
+
+    function updateUI() {
+      const cur = String(currentSlideIndex + 1).padStart(2, "0");
+      const tot = String(totalSlides).padStart(2, "0");
+      document.getElementById("slideCounterBadge").textContent = `${cur} / ${tot}`;
+      document.getElementById("headerTopicText").textContent = slideTopics[currentSlideIndex];
+
+      document.getElementById("prevBtn").disabled = currentSlideIndex === 0;
+      document.getElementById("nextBtn").disabled = currentSlideIndex === totalSlides - 1;
+
+      const dots = document.getElementById("slideDotsContainer").children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].style.backgroundColor = i === currentSlideIndex ? "#FFE600" : "#FFFFFF";
+        dots[i].style.transform = i === currentSlideIndex ? "scale(1.35)" : "scale(1)";
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") changeSlide(1);
+      if (e.key === "ArrowLeft") changeSlide(-1);
+    });
+
+    // Full Screen Toggle
+    function toggleFullScreen() {
+      const doc = document.documentElement;
+      const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!isFull) {
+        if (doc.requestFullscreen) doc.requestFullscreen().catch(() => {});
+        else if (doc.webkitRequestFullscreen) doc.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+
+    document.addEventListener("fullscreenchange", syncFSButton);
+    document.addEventListener("webkitfullscreenchange", syncFSButton);
+
+    function syncFSButton() {
+      const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      document.getElementById("fsIconExpand").classList.toggle("hidden", isFull);
+      document.getElementById("fsIconCompress").classList.toggle("hidden", !isFull);
+      document.getElementById("fsBtnText").textContent = isFull ? "Exit Full" : "Full Screen";
+    }
+
+    // Slide 1 Kinetic Text + Coiling Snake
+    function prepareKineticText() {
+      ["kineticLine1", "kineticLine2"].forEach((id) => {
+        const el = document.getElementById(id);
+        const text = el.textContent.trim();
+        el.innerHTML = "";
+        [...text].forEach((ch) => {
+          const span = document.createElement("span");
+          span.className = "kinetic-char";
+          span.textContent = ch === " " ? "\u00A0" : ch;
+          el.appendChild(span);
+        });
+      });
+    }
+
+    function revealSlide1Title() {
+      if (slide1Revealed) return;
+      slide1Revealed = true;
+      document.getElementById("slide1TriggerBox").classList.add("hidden");
+      const box = document.getElementById("slide1RevealedBox");
+      box.classList.remove("hidden");
+      box.classList.add("flex");
+
+      box.querySelectorAll(".kinetic-char").forEach((span, i) => {
+        setTimeout(() => span.classList.add("revealed"), i * 32);
+      });
+
+      setTimeout(() => {
+        document.getElementById("snakeBodyOutline").classList.add("slither-in");
+        document.getElementById("snakeBodyFill").classList.add("slither-in");
+        document.getElementById("snakeBellyStripe").classList.add("slither-in");
+        document.getElementById("snakeHeadGroup").style.opacity = "1";
+      }, 360);
+    }
+
+    // Slide 2 Robot Pseudo-code Runner
+    function runRobotDemo() {
+      resetRobotDemo();
+      const rows = document.querySelectorAll("#pseudoList .step-row");
+      const status = document.getElementById("robotStatus");
+      const avatar = document.getElementById("robotAvatar");
+      const action = document.getElementById("robotActionText");
+
+      const states = [
+        { s: "STEP 1: START", e: "🤖⚡", t: "Robot powered ON and ready!" },
+        { s: "STEP 2: PICK_BRUSH", e: "🤖🪥", t: "Picked up the toothbrush!" },
+        { s: "STEP 3: APPLY_PASTE", e: "🤖🧴", t: "Applied toothpaste onto the brush!" },
+        { s: "STEP 4: BRUSH_TEETH", e: "🤖✨", t: "Brushing teeth cleanly!" },
+        { s: "STEP 5: DONE", e: "😁🌟", t: "Task Complete! Sparkly clean teeth!" }
+      ];
+
+      let i = 0;
+      const tick = () => {
+        if (i > 0) {
+          rows[i - 1].classList.remove("active-step");
+          rows[i - 1].classList.add("done-step");
+        }
+        if (i < rows.length) {
+          rows[i].classList.add("active-step");
+          status.textContent = states[i].s;
+          avatar.textContent = states[i].e;
+          avatar.style.transform = "scale(1.15)";
+          setTimeout(() => (avatar.style.transform = "scale(1)"), 180);
+          action.textContent = states[i].t;
+          i++;
+          robotTimer = setTimeout(tick, 850);
+        }
+      };
+      tick();
+    }
+
+    function resetRobotDemo() {
+      if (robotTimer) clearTimeout(robotTimer);
+      document.querySelectorAll("#pseudoList .step-row").forEach((r) => r.classList.remove("active-step", "done-step"));
+      document.getElementById("robotStatus").textContent = "IDLE";
+      document.getElementById("robotAvatar").textContent = "🤖";
+      document.getElementById("robotActionText").textContent = 'Click "RUN ROBOT" to watch step-by-step execution!';
+    }
+
+    // Slide 4 Feature Selector
+    function selectFeature(idx) {
+      document.querySelectorAll(".feat-card").forEach((c, i) => {
+        c.style.backgroundColor = i === idx ? "#FFE600" : "#FFFFFF";
+      });
+      document.getElementById("featDetailText").textContent = featureDetails[idx].text;
+      document.getElementById("featCodeBox").textContent = featureDetails[idx].code;
+    }
+
+    // Slide 9 Interactive Shell Simulator
+    function runShellPreset(cmd, out) {
+      const box = document.getElementById("liveShellOutput");
+      const cmdLine = document.createElement("div");
+      cmdLine.innerHTML = `<span class="py-prompt">&gt;&gt;&gt; </span><span>${cmd}</span>`;
+      const outLine = document.createElement("div");
+      outLine.className = "py-out";
+      outLine.textContent = out;
+      box.appendChild(cmdLine);
+      box.appendChild(outLine);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearInteractiveShell() {
+      document.getElementById("liveShellOutput").innerHTML =
+        `<div class="text-gray-500 text-xs">Shell cleared. Click any command button to run!</div>`;
+    }
+
+    // Slide 17 TypeError Bug Hunter Toggle
+    function showTypeErrorState(mode) {
+      const box = document.getElementById("typeErrorContent");
+      if (mode === "bug") {
+        box.innerHTML = `
+          <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Age: "</span> + 11)</div>
+          <div class="py-err">Traceback (most recent call last):<br/>TypeError: can only concatenate str (not "int") to str</div>
+        `;
+      } else if (mode === "comma") {
+        box.innerHTML = `
+          <div class="py-comment"># Solution 1: Separate with a comma (,)</div>
+          <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Age:"</span>, 11)</div>
+          <div class="py-out">Age: 11</div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="py-comment"># Solution 2: Convert number using str()</div>
+          <div><span class="py-prompt">&gt;&gt;&gt; </span><span class="py-builtin">print</span>(<span class="py-str">"Age: "</span> + <span class="py-builtin">str</span>(11))</div>
+          <div class="py-out">Age: 11</div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
